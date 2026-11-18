@@ -16,10 +16,14 @@ struct Constants {
         static let black = Color(red: 0/255, green: 0/255, blue: 0/255)
         static let errorRed = Color(red: 242/255, green: 0/255, blue: 0/255)
         static let inactiveGray = Color(red: 190/255, green: 190/255, blue: 190/255)
+        static let lightPurpleWash = Color(red: 247/255, green: 242/255, blue: 255/255)
+        static let mediumGray = Color(red: 103/255, green: 103/255, blue: 103/255)
+        static let mutedGray = Color(red: 112/255, green: 112/255, blue: 112/255)
         static let purpleWash = Color(red: 250/255, green: 247/255, blue: 255/255)
         static let resellPurple = Color(red: 158/255, green: 112/255, blue: 246/255)
         static let tertiaryGray = Color(red: 45/255, green: 45/255, blue: 45/255)
         static let secondaryGray = Color(red: 77/255, green: 77/255, blue: 77/255)
+        static let shadow = Color(red: 0/255, green: 0/255, blue: 0/255, opacity: 25/100)
         static let stroke = Color(red: 214/255, green: 214/255, blue: 214/255)
         static let tint = Color(red: 0/255, green: 0/255, blue: 0/255, opacity: 20/100)
         static let wash = Color(red: 244/255, green: 244/255, blue: 244/255)
@@ -33,6 +37,14 @@ struct Constants {
         static let filterLightGreen = Color(red: 164/255, green: 183/255, blue: 171/255)
         static let filterBlue = Color(red: 115/255, green: 162/255, blue: 171/255)
         
+        // Tab bar
+        static let tabBarInactive = Color(red: 158/255, green: 158/255, blue: 163/255)
+        static let tabBarSelection = Color(red: 121/255, green: 86/255, blue: 61/255, opacity: 16/100)
+        static let tabBarShadow = Color(red: 0/255, green: 0/255, blue: 0/255, opacity: 12/100)
+        /// Grays the tab bar's glass to Figma's body tone.
+        static let tabBarGlassTint = Color(red: 0/255, green: 0/255, blue: 0/255, opacity: 6/100)
+        /// Keeps busy content behind the tab bar from showing through its icons.
+        static let tabBarGlassBacking = Color(red: 255/255, green: 255/255, blue: 255/255, opacity: 70/100)
 
         /// Stops of the purple → pink → orange gradient used in the Resell bag artwork.
         static let resellGradientPurple = Color(red: 164/255, green: 98/255, blue: 230/255)
@@ -53,6 +65,11 @@ struct Constants {
             .init(color: Color(red: 173/255, green: 104/255, blue: 227/255), location: 0.0),
             .init(color: Color(red: 223/255, green: 152/255, blue: 86/255), location: 1.0)
         ], startPoint: .leading, endPoint: .trailing)
+        static let tabBarActiveGradient = LinearGradient(stops: [
+            .init(color: Color(red: 164/255, green: 98/255, blue: 230/255), location: 0.0),
+            .init(color: Color(red: 209/255, green: 111/255, blue: 192/255), location: 0.5),
+            .init(color: Color(red: 224/255, green: 160/255, blue: 99/255), location: 1.0)
+        ], startPoint: .topLeading, endPoint: .bottomTrailing)
 
     }
 
@@ -80,7 +97,6 @@ struct Constants {
         static let subtitle2 = Font.custom("Rubik-Medium", size: 12)
 
         // Tab bar
-        static let tabBarLabel = Font.custom("Rubik-Medium", size: 11)
         static let badge = Font.custom("Roboto-Medium", size: 10)
     }
 

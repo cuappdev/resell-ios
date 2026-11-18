@@ -30,24 +30,6 @@ class NewListingViewModel: ObservableObject {
     /// Event the listing will be tagged with, if any.
     @Published var selectedEvent: EventSpace?
     @Published var titleText: String = ""
-    /// Set after a successful publish; drives the `ListingPostedView` cover.
-    @Published var publishedListing: PublishedListing?
-
-    /// Snapshot of a just-published listing, captured before the form is cleared.
-    struct PublishedListing: Identifiable {
-        let id = UUID()
-        let title: String
-        let price: Double
-        let coverImage: UIImage?
-        /// Full post for `ProductDetailsView`; `nil` if it couldn't be fetched.
-        let post: Post?
-
-        var formattedPrice: String {
-            price.formatted(.currency(code: "USD").precision(.fractionLength(0...2)))
-        }
-    }
-
-    private var postPendingNavigation: Post?
 
     /// How many more photos can be added before reaching `maxImages`.
     var remainingImageSlots: Int {
@@ -96,66 +78,41 @@ class NewListingViewModel: ObservableObject {
         selectedEvent = selectedEvent == event ? nil : event
     }
 
-    /// Uploads the listing. On success, `publishedListing` is set so the
-    /// `ListingPostedView` celebration can be presented.
     func createNewListing() {
-        isLoading = true
+            isLoading = true
+            
+            Task {
+                defer { Task { @MainActor in withAnimation { isLoading = false } } }
 
-        Task {
-            defer { Task { @MainActor in withAnimation { isLoading = false } } }
+                do {
+                    if let user = GoogleAuthManager.shared.user {
+                        
+                        let imagesToProcess = selectedImages
 
-            do {
-                guard let user = GoogleAuthManager.shared.user else {
-                    GoogleAuthManager.shared.logger.error("Error in \(#file) \(#function): User not available.")
-                    clear()
-                    return
-                }
-
-                let imagesToProcess = selectedImages
-                let imagesBase64: [String] = await Task.detached {
-                    imagesToProcess.map { image in
-                        image.resizedToMaxDimension(512).toBase64() ?? ""
+                        let imagesBase64: [String] = await Task.detached {
+                            return imagesToProcess.map { image in
+                                image.resizedToMaxDimension(512).toBase64() ?? ""
+                            }
+                        }.value
+                        
+                        
+                        let postBody = PostBody(title: titleText, description: descriptionText, categories: [selectedFilter], condition: selectedCondition, original_price: Double(priceText) ?? 0, imagesBase64: imagesBase64, userId: user.firebaseUid, eventTags: selectedEvent.map { [$0.tag] })
+                        
+                        let _ = try await NetworkManager.shared.createPost(postBody: postBody)
+                        
+                        NotificationCenter.default.post(name: Constants.Notifications.NewListingCreated, object: nil)
+                        
+                        clear()
+                    } else {
+                        GoogleAuthManager.shared.logger.error("Error in \(#file) \(#function): User not available.")
+                        clear()
                     }
-                }.value
-
-                let postBody = PostBody(title: titleText, description: descriptionText, categories: [selectedFilter], condition: selectedCondition, original_price: Double(priceText) ?? 0, imagesBase64: imagesBase64, userId: user.firebaseUid, eventTags: selectedEvent.map { [$0.tag] })
-
-                let response = try await NetworkManager.shared.createPost(postBody: postBody)
-                let createdPost = await fetchCreatedPost(id: response.post.id)
-
-                NotificationCenter.default.post(name: Constants.Notifications.NewListingCreated, object: nil)
-
-                let listing = PublishedListing(
-                    title: response.post.title,
-                    price: response.post.originalPrice,
-                    coverImage: imagesToProcess.first,
-                    post: createdPost
-                )
-                clear()
-                publishedListing = listing
-            } catch {
-                NetworkManager.shared.logger.error("Error in NewListingViewModel.createNewListing: \(error)")
-                clear()
+                } catch {
+                    NetworkManager.shared.logger.error("Error in NewListingViewModel.createNewListing: \(error)")
+                    clear()
+                }
             }
         }
-    }
-
-    /// Dismisses the posted screen and queues the new listing's details page,
-    /// which the presenting view pushes once the dismissal finishes.
-    func viewPublishedListing() {
-        postPendingNavigation = publishedListing?.post
-        publishedListing = nil
-    }
-
-    func dismissPublishedListing() {
-        publishedListing = nil
-    }
-
-    /// Returns and clears the post queued by `viewPublishedListing()`.
-    func consumePendingNavigation() -> Post? {
-        defer { postPendingNavigation = nil }
-        return postPendingNavigation
-    }
 
     func clear() {
         didShowImageSourceDialog = false
@@ -171,18 +128,5 @@ class NewListingViewModel: ObservableObject {
         selectedCondition = "Gently Used"
         selectedEvent = nil
         isLoading = false
-    }
-
-    // MARK: - Private Methods
-
-    /// The create endpoint returns a slimmer `Listing`, so the full `Post` that
-    /// `ProductDetailsView` needs is fetched separately.
-    private func fetchCreatedPost(id: String) async -> Post? {
-        do {
-            return try await NetworkManager.shared.getPostByID(id: id).post
-        } catch {
-            NetworkManager.shared.logger.error("Error in NewListingViewModel.fetchCreatedPost: \(error)")
-            return nil
-        }
     }
 }

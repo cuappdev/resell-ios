@@ -14,7 +14,7 @@ struct ListingPostedView: View {
 
     // MARK: - Properties
 
-    let listing: NewListingViewModel.PublishedListing
+    let listing: SellView.ViewModel.PublishedListing
     let onViewListing: () -> Void
     let onSellSomethingElse: () -> Void
 
@@ -249,28 +249,103 @@ private struct BurstFrame {
     var opacity: Double = 0
 }
 
-private extension View {
+/// Plays once when `isTriggered` turns true: pops in from `fromScale`, then keeps
+/// expanding toward `toScale` while fading out quickly. Uses keyframes on iOS 17+,
+/// and two chained `withAnimation` steps on earlier versions.
+private struct BurstModifier: ViewModifier {
 
-    /// Plays once when `isTriggered` turns true: pops in from `fromScale`, then keeps
-    /// expanding toward `toScale` while fading out quickly.
-    func burst(isTriggered: Bool, fromScale: CGFloat, toScale: CGFloat, delay: TimeInterval = 0) -> some View {
-        keyframeAnimator(initialValue: BurstFrame(scale: fromScale), trigger: isTriggered) { content, frame in
+    // MARK: - Properties
+
+    let isTriggered: Bool
+    let fromScale: CGFloat
+    let toScale: CGFloat
+    let delay: TimeInterval
+
+    /// Flips `delay` seconds after `isTriggered`, so the keyframes themselves never
+    /// need a zero-length delay keyframe (which can leave the view undrawn).
+    @State private var isKeyframeTriggered = false
+    @State private var fallbackPhase: FallbackPhase = .hidden
+
+    private enum FallbackPhase {
+        case hidden, popped, faded
+    }
+
+    private let popDuration: TimeInterval = 0.2
+    private let fadeDuration: TimeInterval = 0.35
+
+    // MARK: - UI
+
+    func body(content: Content) -> some View {
+        Group {
+            if #available(iOS 17, *) {
+                keyframeBurst(content)
+            } else {
+                fallbackBurst(content)
+            }
+        }
+        .onChange(of: isTriggered) { isTriggered in
+            guard isTriggered else { return }
+            Task { await playBurst() }
+        }
+    }
+
+    @available(iOS 17, *)
+    private func keyframeBurst(_ content: Content) -> some View {
+        content.keyframeAnimator(initialValue: BurstFrame(scale: fromScale), trigger: isKeyframeTriggered) { content, frame in
             content
                 .scaleEffect(frame.scale)
                 .opacity(frame.opacity)
         } keyframes: { _ in
             KeyframeTrack(\.scale) {
-                LinearKeyframe(fromScale, duration: delay)
-                SpringKeyframe(1, duration: 0.2, spring: .snappy)
-                LinearKeyframe(toScale, duration: 0.35)
+                SpringKeyframe(1, duration: popDuration, spring: .snappy)
+                LinearKeyframe(toScale, duration: fadeDuration)
             }
             KeyframeTrack(\.opacity) {
-                LinearKeyframe(0, duration: delay)
                 LinearKeyframe(1, duration: 0.08)
-                LinearKeyframe(1, duration: 0.12)
-                LinearKeyframe(0, duration: 0.3)
+                LinearKeyframe(1, duration: popDuration - 0.08)
+                LinearKeyframe(0, duration: fadeDuration - 0.05)
             }
         }
+    }
+
+    private func fallbackBurst(_ content: Content) -> some View {
+        content
+            .scaleEffect(fallbackScale)
+            .opacity(fallbackPhase == .popped ? 1 : 0)
+    }
+
+    private var fallbackScale: CGFloat {
+        switch fallbackPhase {
+        case .hidden: fromScale
+        case .popped: 1
+        case .faded: toScale
+        }
+    }
+
+    // MARK: - Animation
+
+    @MainActor
+    private func playBurst() async {
+        if delay > 0 {
+            try? await Task.sleep(for: .seconds(delay))
+        }
+
+        if #available(iOS 17, *) {
+            isKeyframeTriggered = true
+            return
+        }
+
+        withAnimation(.spring(response: popDuration, dampingFraction: 0.8)) { fallbackPhase = .popped }
+
+        try? await Task.sleep(for: .seconds(popDuration))
+        withAnimation(.easeOut(duration: fadeDuration)) { fallbackPhase = .faded }
+    }
+}
+
+private extension View {
+
+    func burst(isTriggered: Bool, fromScale: CGFloat, toScale: CGFloat, delay: TimeInterval = 0) -> some View {
+        modifier(BurstModifier(isTriggered: isTriggered, fromScale: fromScale, toScale: toScale, delay: delay))
     }
 
     /// Fades and lifts content into place when `isVisible` becomes true.
