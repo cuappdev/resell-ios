@@ -1,0 +1,20 @@
+<svg width="390" height="857" viewBox="0 0 390 857" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M390 0H0V857H390V0Z" fill="white"/>
+<path d="M390 0H0V857H390V0Z" fill="url(#paint0_radial_5285_35784)"/>
+<path d="M390 0H0V857H390V0Z" fill="url(#paint1_radial_5285_35784)"/>
+<path d="M390 0H0V857H390V0Z" fill="url(#paint2_radial_5285_35784)"/>
+<defs>
+<radialGradient id="paint0_radial_5285_35784" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(39 617.365) scale(273 325.944)">
+<stop stop-color="#E2D7FB"/>
+<stop offset="1" stop-color="#E2D7FB" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint1_radial_5285_35784" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(370.5 479.879) scale(234 308.682)">
+<stop stop-color="#FBE4DA"/>
+<stop offset="1" stop-color="#FBE4DA" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="paint2_radial_5285_35784" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(292.5 857) scale(312 343.206)">
+<stop stop-color="#F6DAF3"/>
+<stop offset="1" stop-color="#F6DAF3" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

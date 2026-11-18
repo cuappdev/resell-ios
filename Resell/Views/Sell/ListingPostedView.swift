@@ -1,0 +1,283 @@
+//
+//  ListingPostedView.swift
+//  Resell
+//
+//  Created by Adelynn Wu on 11/11/26.
+//
+
+import SwiftUI
+
+/// Celebration screen shown after a listing publishes: the Resell bag springs in,
+/// a checkmark draws on inside it, rings and confetti burst out and fade, then the
+/// copy, listing card and actions follow.
+struct ListingPostedView: View {
+
+    // MARK: - Properties
+
+    let listing: NewListingViewModel.PublishedListing
+    let onViewListing: () -> Void
+    let onSellSomethingElse: () -> Void
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var stage: EntranceStage = .hidden
+
+    /// Each step of the entrance sequence; later elements appear once `stage` reaches them.
+    private enum EntranceStage: Int, Comparable {
+        case hidden, bag, checkmark, celebration, text, card, buttons
+
+        static func < (lhs: Self, rhs: Self) -> Bool { lhs.rawValue < rhs.rawValue }
+    }
+
+    /// Native size of the `resell-bag` artwork, and where the checkmark sits inside it.
+    private enum BagLayout {
+        static let size = CGSize(width: 102, height: 133)
+        static let checkmarkSize = CGSize(width: 47, height: 36)
+        static let checkmarkCenter = CGPoint(x: 51.14, y: 80.71)
+    }
+
+    /// Native sizes of the burst artwork centered behind the bag.
+    private enum CelebrationLayout {
+        static let orangeRingSize = CGSize(width: 152, height: 155)
+        static let purpleRingSize = CGSize(width: 206, height: 210)
+        static let confettiSize = CGSize(width: 193, height: 220)
+    }
+
+    private let cardWidth: CGFloat = 220
+    private let cardImageHeight: CGFloat = 200
+    private let cardCornerRadius: CGFloat = 16
+
+    // MARK: - UI
+
+    var body: some View {
+        VStack(spacing: Constants.Spacing.spacing36) {
+            Spacer()
+            bagWithCheckmark
+            postedText
+            listingCard
+            Spacer()
+            actionButtons
+        }
+        .padding(.horizontal, Constants.Spacing.horizontalPadding)
+        .padding(.bottom, Constants.Spacing.spacing16)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background {
+            Image("animation-background")
+                .resizable()
+                .ignoresSafeArea()
+        }
+        .task { await playEntranceAnimation() }
+    }
+
+    private var bagWithCheckmark: some View {
+        ZStack(alignment: .topLeading) {
+            Image("resell-bag")
+                .resizable()
+                .frame(width: BagLayout.size.width, height: BagLayout.size.height)
+
+            CheckmarkShape()
+                .trim(from: 0, to: stage >= .checkmark ? 1 : 0)
+                .stroke(checkmarkGradient, style: StrokeStyle(lineWidth: 8.75, lineCap: .round, lineJoin: .round))
+                .frame(width: BagLayout.checkmarkSize.width, height: BagLayout.checkmarkSize.height)
+                .position(BagLayout.checkmarkCenter)
+        }
+        .frame(width: BagLayout.size.width, height: BagLayout.size.height)
+        .scaleEffect(stage >= .bag ? 1 : 0.2)
+        .opacity(stage >= .bag ? 1 : 0)
+        .background { celebrationBurst }
+    }
+
+    private var celebrationBurst: some View {
+        let isTriggered = stage >= .celebration && !reduceMotion
+
+        return ZStack {
+            Image("purple-ring")
+                .resizable()
+                .frame(width: CelebrationLayout.purpleRingSize.width, height: CelebrationLayout.purpleRingSize.height)
+                .burst(isTriggered: isTriggered, fromScale: 0.5, toScale: 1.2, delay: 0.05)
+
+            Image("orange-ring")
+                .resizable()
+                .frame(width: CelebrationLayout.orangeRingSize.width, height: CelebrationLayout.orangeRingSize.height)
+                .burst(isTriggered: isTriggered, fromScale: 0.6, toScale: 1.15)
+
+            Image("confetti")
+                .resizable()
+                .frame(width: CelebrationLayout.confettiSize.width, height: CelebrationLayout.confettiSize.height)
+                .burst(isTriggered: isTriggered, fromScale: 0.4, toScale: 1.25)
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+
+    /// Matches the vertical gradient baked into the `checkmark-no-circle` asset.
+    private var checkmarkGradient: LinearGradient {
+        LinearGradient(
+            stops: [
+                .init(color: Constants.Colors.resellGradientPurple, location: 0),
+                .init(color: Constants.Colors.resellGradientPink, location: 0.55),
+                .init(color: Constants.Colors.resellGradientOrange, location: 1),
+            ],
+            startPoint: UnitPoint(x: 0.5, y: -1.743),
+            endPoint: UnitPoint(x: 0.5, y: 1.916)
+        )
+    }
+
+    private var postedText: some View {
+        VStack(spacing: Constants.Spacing.spacing8) {
+            Text("Listing Posted!")
+                .font(Constants.Fonts.h2)
+                .foregroundStyle(Constants.Colors.black)
+
+            Text("Your \(listing.title) is live for \(listing.formattedPrice)")
+                .font(Constants.Fonts.body2)
+                .foregroundStyle(Constants.Colors.secondaryGray)
+                .multilineTextAlignment(.center)
+        }
+        .popIn(isVisible: stage >= .text)
+    }
+
+    private var listingCard: some View {
+        VStack(spacing: 0) {
+            listingCardImage
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text(listing.title)
+                    .font(Constants.Fonts.title1)
+                    .foregroundStyle(Constants.Colors.black)
+                    .lineLimit(1)
+
+                Text(listing.formattedPrice)
+                    .font(Constants.Fonts.body2)
+                    .foregroundStyle(Constants.Colors.black)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(Constants.Spacing.spacing12)
+            .background(Constants.Colors.white)
+        }
+        .frame(width: cardWidth)
+        .clipShape(RoundedRectangle(cornerRadius: cardCornerRadius))
+        .shadow(color: Constants.Colors.black.opacity(0.1), radius: 12, y: 4)
+        .popIn(isVisible: stage >= .card)
+    }
+
+    @ViewBuilder
+    private var listingCardImage: some View {
+        if let coverImage = listing.coverImage {
+            Image(uiImage: coverImage)
+                .resizable()
+                .scaledToFill()
+                .frame(width: cardWidth, height: cardImageHeight)
+                .clipped()
+        } else {
+            Constants.Colors.wash
+                .frame(width: cardWidth, height: cardImageHeight)
+        }
+    }
+
+    private var actionButtons: some View {
+        VStack(spacing: Constants.Spacing.spacing12) {
+            Button(action: onViewListing) {
+                Text("View Listing")
+                    .font(Constants.Fonts.title1)
+                    .foregroundStyle(Constants.Colors.white)
+                    .frame(maxWidth: 200, minHeight: 48)
+                    .background(Constants.Colors.resellPurple)
+                    .clipShape(RoundedRectangle(cornerRadius: 30))
+            }
+            .buttonStyle(.plain)
+            .disabled(listing.post == nil)
+            .opacity(listing.post == nil ? 0.45 : 1)
+
+            Button(action: onSellSomethingElse) {
+                Text("Sell something else")
+                    .font(Constants.Fonts.title2)
+                    .foregroundStyle(Constants.Colors.captionTextPurple)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+            }
+            .buttonStyle(.plain)
+        }
+        .popIn(isVisible: stage >= .buttons)
+    }
+
+    // MARK: - Animation
+
+    private func playEntranceAnimation() async {
+        guard !reduceMotion else {
+            stage = .buttons
+            return
+        }
+
+        let steps: [(stage: EntranceStage, animation: Animation, delay: Duration)] = [
+            (.bag, .spring(response: 0.5, dampingFraction: 0.55), .milliseconds(150)),
+            (.checkmark, .easeOut(duration: 0.45), .milliseconds(450)),
+            (.celebration, .default, .milliseconds(400)),
+            (.text, .spring(response: 0.45, dampingFraction: 0.75), .milliseconds(250)),
+            (.card, .spring(response: 0.45, dampingFraction: 0.75), .milliseconds(150)),
+            (.buttons, .spring(response: 0.45, dampingFraction: 0.75), .milliseconds(150)),
+        ]
+
+        for step in steps {
+            try? await Task.sleep(for: step.delay)
+            guard !Task.isCancelled else { return }
+            withAnimation(step.animation) { stage = step.stage }
+        }
+    }
+}
+
+/// The `checkmark-no-circle` artwork as a path, so it can be drawn on with `trim`.
+private struct CheckmarkShape: Shape {
+
+    func path(in rect: CGRect) -> Path {
+        // Points from the asset's 47×36 viewBox, normalized to the rect.
+        let viewBox = CGSize(width: 47, height: 36)
+        func point(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
+            CGPoint(x: rect.minX + x / viewBox.width * rect.width,
+                    y: rect.minY + y / viewBox.height * rect.height)
+        }
+
+        var path = Path()
+        path.move(to: point(4.375, 18.3083))
+        path.addLine(to: point(16.875, 30.975))
+        path.addLine(to: point(41.875, 4.375))
+        return path
+    }
+}
+
+/// Animated values for one `burst` of celebration artwork.
+private struct BurstFrame {
+    var scale: CGFloat = 0
+    var opacity: Double = 0
+}
+
+private extension View {
+
+    /// Plays once when `isTriggered` turns true: pops in from `fromScale`, then keeps
+    /// expanding toward `toScale` while fading out quickly.
+    func burst(isTriggered: Bool, fromScale: CGFloat, toScale: CGFloat, delay: TimeInterval = 0) -> some View {
+        keyframeAnimator(initialValue: BurstFrame(scale: fromScale), trigger: isTriggered) { content, frame in
+            content
+                .scaleEffect(frame.scale)
+                .opacity(frame.opacity)
+        } keyframes: { _ in
+            KeyframeTrack(\.scale) {
+                LinearKeyframe(fromScale, duration: delay)
+                SpringKeyframe(1, duration: 0.2, spring: .snappy)
+                LinearKeyframe(toScale, duration: 0.35)
+            }
+            KeyframeTrack(\.opacity) {
+                LinearKeyframe(0, duration: delay)
+                LinearKeyframe(1, duration: 0.08)
+                LinearKeyframe(1, duration: 0.12)
+                LinearKeyframe(0, duration: 0.3)
+            }
+        }
+    }
+
+    /// Fades and lifts content into place when `isVisible` becomes true.
+    func popIn(isVisible: Bool) -> some View {
+        self
+            .opacity(isVisible ? 1 : 0)
+            .scaleEffect(isVisible ? 1 : 0.9)
+            .offset(y: isVisible ? 0 : 16)
+    }
+}

@@ -14,6 +14,7 @@ struct SellView: View {
 
     // MARK: - Properties
 
+    @EnvironmentObject private var router: Router
     @EnvironmentObject private var viewModel: NewListingViewModel
 
     @FocusState private var focusedField: Field?
@@ -86,6 +87,13 @@ struct SellView: View {
                 viewModel.didShowCamera = true
             }
             Button("Cancel", role: .cancel) {}
+        }
+        .fullScreenCover(item: $viewModel.publishedListing, onDismiss: pushPendingProductDetails) { listing in
+            ListingPostedView(
+                listing: listing,
+                onViewListing: viewModel.viewPublishedListing,
+                onSellSomethingElse: viewModel.dismissPublishedListing
+            )
         }
         .onChange(of: viewModel.selectedItems) { newItems in
             Task {
@@ -484,6 +492,11 @@ struct SellView: View {
         .buttonStyle(.plain)
         .disabled(!canPublish || viewModel.isLoading)
         .opacity(canPublish ? 1 : 0.45)
+    }
+
+    private func pushPendingProductDetails() {
+        guard let post = viewModel.consumePendingNavigation() else { return }
+        router.push(.productDetails(post))
     }
 
     private var canPublish: Bool {

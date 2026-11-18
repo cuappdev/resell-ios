@@ -24,6 +24,7 @@ struct Constants {
         static let tint = Color(red: 0/255, green: 0/255, blue: 0/255, opacity: 20/100)
         static let wash = Color(red: 244/255, green: 244/255, blue: 244/255)
         static let white = Color(red: 255/255, green: 255/255, blue: 255/255)
+        static let captionTextPurple = Color(red: 94/255, green: 59/255, blue: 201/255)
         
         // filter colors
         static let filterGray = Color(red: 214/255, green: 214/255, blue: 214/255)
@@ -32,6 +33,11 @@ struct Constants {
         static let filterLightGreen = Color(red: 164/255, green: 183/255, blue: 171/255)
         static let filterBlue = Color(red: 115/255, green: 162/255, blue: 171/255)
         
+
+        /// Stops of the purple → pink → orange gradient used in the Resell bag artwork.
+        static let resellGradientPurple = Color(red: 164/255, green: 98/255, blue: 230/255)
+        static let resellGradientPink = Color(red: 209/255, green: 111/255, blue: 192/255)
+        static let resellGradientOrange = Color(red: 224/255, green: 160/255, blue: 99/255)
 
         // Gradients
         static let resellGradient = LinearGradient(stops: [
