@@ -53,14 +53,8 @@ extension SellView {
             let price: Double
             let coverImage: UIImage?
 
-            /// Whole-dollar prices drop the cents ("$12"); anything else shows both digits ("$12.50").
             var formattedPrice: String {
-                let fractionDigits = price.rounded() == price ? 0 : 2
-                return price.formatted(
-                    .currency(code: "USD")
-                        .precision(.fractionLength(fractionDigits))
-                        .locale(Locale(identifier: "en_US"))
-                )
+                Post.formattedPrice(price)
             }
         }
 

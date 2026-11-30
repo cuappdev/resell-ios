@@ -239,7 +239,7 @@ private struct ExplorePostCard: View {
     private var detailRow: some View {
         if showsSaveCount {
             HStack(spacing: 6) {
-                detailLabel("$\(post.originalPrice)")
+                detailLabel(post.formattedPrice)
 
                 Spacer()
 
@@ -247,7 +247,7 @@ private struct ExplorePostCard: View {
             }
             .frame(width: ExploreRailLayout.cardWidth)
         } else {
-            detailLabel("$\(post.originalPrice)")
+            detailLabel(post.formattedPrice)
         }
     }
 

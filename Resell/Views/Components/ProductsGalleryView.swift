@@ -228,7 +228,7 @@ struct ProductGalleryCell: View {
     }
 
     private var priceLabel: some View {
-        Text("$\(post.originalPrice)")
+        Text(post.formattedPrice)
             .font(Constants.Fonts.title3)
             .foregroundStyle(isSold ? Constants.Colors.secondaryGray : Constants.Colors.black)
             .lineLimit(1)
