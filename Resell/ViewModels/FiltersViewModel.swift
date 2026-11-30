@@ -84,7 +84,11 @@ class FiltersViewModel: ObservableObject {
 
     /// Reloads the first page of the applied filters, for pull-to-refresh.
     func refreshFilteredPosts(homeViewModel: HomeViewModel) async {
-        await showFirstPage(matching: appliedSelection, homeViewModel: homeViewModel)
+        // A category page's first load sets `appliedSelection` only once it succeeds;
+        // until then, refresh with the page's own category instead of no filters at all.
+        let hasAppliedFilters = appliedSelection != FilterSelection()
+        let filters = isHome || hasAppliedFilters ? appliedSelection : defaultSelection
+        await showFirstPage(matching: filters, homeViewModel: homeViewModel)
     }
 
     /// Appends the next page of posts matching the applied filters, for when the user scrolls
