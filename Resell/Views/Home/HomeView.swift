@@ -124,8 +124,23 @@ struct HomeView: View {
             }
             .padding(.bottom, 4)
 
-            ProductsGalleryView(items: viewModel.filteredItems, onScrollToBottom: loadMorePosts)
+            ProductsGalleryView(
+                items: viewModel.filteredItems,
+                isLoadingMore: isLoadingMorePosts,
+                onScrollToBottom: canLoadMorePosts ? loadMorePosts : nil
+            )
         }
+    }
+
+    private var canLoadMorePosts: Bool {
+        viewModel.isFilteredFeed || viewModel.isShowingRecentFeed
+    }
+
+    private var isLoadingMorePosts: Bool {
+        if viewModel.isFilteredFeed {
+            return filtersViewModel.isFetchingNextPage
+        }
+        return viewModel.isShowingRecentFeed && viewModel.isFetchingMore
     }
 
     private var inlineFilterButton: some View {

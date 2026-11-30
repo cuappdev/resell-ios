@@ -28,7 +28,8 @@ class FiltersViewModel: ObservableObject {
     private var appliedSelection = FilterSelection()
     private var page = 1
     private var hasMorePages = true
-    private var isFetchingNextPage = false
+    /// True while the next page of filtered posts is loading.
+    @Published private(set) var isFetchingNextPage = false
     private let pageSize = 10
 
     /// Whether "Apply filters" would change the posts on screen.
@@ -173,6 +174,7 @@ class FiltersViewModel: ObservableObject {
         let shownPosts = isHome ? homeViewModel.filteredItems : detailedFilterItems
         let shownIDs = Set(shownPosts.map(\.id))
         let unseenPosts = posts.filter { !shownIDs.contains($0.id) }
+        CachedImageView.prefetchCoverImages(for: unseenPosts)
 
         if isHome {
             homeViewModel.filteredItems += unseenPosts
