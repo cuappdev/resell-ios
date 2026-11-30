@@ -284,7 +284,7 @@ struct ProductDetailsView: View {
 
             Spacer()
 
-            Text("$\(viewModel.item?.originalPrice ?? "0")")
+            Text(viewModel.item?.formattedPrice ?? "$0")
                 .font(Constants.Fonts.h2)
                 .foregroundStyle(Constants.Colors.black)
         }

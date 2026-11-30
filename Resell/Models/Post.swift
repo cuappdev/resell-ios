@@ -57,6 +57,22 @@ struct Post: Codable, Equatable, Identifiable, Hashable {
         hasher.combine(id)
     }
 
+    /// `originalPrice` as displayed dollars ("5.5" → "$5.50", "12" → "$12").
+    var formattedPrice: String {
+        guard let price = Double(originalPrice) else { return "$\(originalPrice)" }
+        return Self.formattedPrice(price)
+    }
+
+    /// Whole-dollar prices drop the cents ("$12"); anything else shows both digits ("$5.50").
+    static func formattedPrice(_ price: Double) -> String {
+        let fractionDigits = price.rounded() == price ? 0 : 2
+        return price.formatted(
+            .currency(code: "USD")
+                .precision(.fractionLength(fractionDigits))
+                .locale(Locale(identifier: "en_US"))
+        )
+    }
+
     /// When the listing was posted, parsed from the backend's ISO 8601 `created` timestamp.
     var createdDate: Date? {
         let isoDateFormatter = ISO8601DateFormatter()

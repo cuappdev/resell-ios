@@ -31,9 +31,12 @@ struct SellView: View {
 
     // MARK: - Properties
 
+    @EnvironmentObject private var router: Router
     @StateObject private var viewModel = ViewModel()
 
     @State private var selectionSheetHeights: [ViewModel.SelectionField: CGFloat] = [:]
+
+    private let formTopID = "sellFormTop"
 
     @Environment(\.displayScale) private var displayScale
 
@@ -41,19 +44,30 @@ struct SellView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
-                header
+            ScrollViewReader { scrollProxy in
+                VStack(alignment: .leading, spacing: 24) {
+                    header
+                        .id(formTopID)
 
-                Group {
-                    photosSection
-                    formSection
+                    Group {
+                        photosSection
+                        formSection
+                    }
+                    .allowsHitTesting(!viewModel.isPublishing)
+
+                    publishButton
                 }
-                .allowsHitTesting(!viewModel.isPublishing)
-
-                publishButton
+                .padding(.horizontal, Constants.Spacing.horizontalPadding)
+                .padding(.vertical, 12)
+                .contentShape(Rectangle())
+                .endEditingOnTap()
+                // Jumps while the posted screen is still covering the form, so the
+                // user returns to a fresh form at the top without seeing the scroll.
+                .onChange(of: viewModel.publishedListing == nil) { isDismissed in
+                    guard isDismissed else { return }
+                    scrollProxy.scrollTo(formTopID, anchor: .top)
+                }
             }
-            .padding(.horizontal, Constants.Spacing.horizontalPadding)
-            .padding(.vertical, 12)
         }
         .scrollDismissesKeyboard(.interactively)
         .background(Constants.Colors.white)
@@ -74,6 +88,15 @@ struct SellView: View {
         .background { selectionSheetSizer }
         .sheet(item: $viewModel.activeSelectionField) { field in
             selectionSheet(for: field)
+        }
+        .fullScreenCover(item: $viewModel.publishedListing, onDismiss: pushPendingProductDetails) { listing in
+            ListingPostedView(
+                listing: listing,
+                isOpeningListing: viewModel.isOpeningPublishedListing,
+                isShowingOpenListingError: $viewModel.isShowingOpenListingError,
+                onViewListing: { Task { await viewModel.viewPublishedListing() } },
+                onSellSomethingElse: viewModel.dismissPublishedListing
+            )
         }
         .alert("Couldn't post your listing", isPresented: $viewModel.isShowingPublishError) {
             Button("OK", role: .cancel) {}
@@ -139,8 +162,8 @@ struct SellView: View {
         let slot = PhotoSlotView(
             index: index,
             content: content,
-            onAdd: viewModel.addPhotoTapped,
-            onRemove: { viewModel.removeImage(at: index) }
+            onAdd: { endEditing(then: viewModel.addPhotoTapped) },
+            onRemove: { endEditing { viewModel.removeImage(at: index) } }
         )
 
         if content == .add {
@@ -260,7 +283,7 @@ struct SellView: View {
             value: viewModel.selection(for: field),
             placeholder: placeholder,
             isOptional: isOptional,
-            action: { viewModel.activeSelectionField = field }
+            action: { endEditing { viewModel.activeSelectionField = field } }
         )
     }
 
@@ -328,9 +351,21 @@ struct SellView: View {
         .disabled(!viewModel.canPublish)
         .frame(maxWidth: .infinity)
     }
+
+    /// Commits any in-progress title, price or description edit before `action`
+    private func endEditing(then action: () -> Void) {
+        UIApplication.shared.endEditing()
+        action()
+    }
+
+    private func pushPendingProductDetails() {
+        guard let post = viewModel.consumePendingNavigation() else { return }
+        router.push(.productDetails(post))
+    }
 }
 
 #Preview {
     SellView()
+        .environmentObject(Router())
 }
 

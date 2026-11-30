@@ -52,6 +52,7 @@
 	<array>
 		<string>Rubik-Regular.ttf</string>
 		<string>Rubik-Medium.ttf</string>
+		<string>Rubik-Bold.ttf</string>
 		<string>ReemKufi-Regular.ttf</string>
 	</array>
 	<key>UIBackgroundModes</key>

@@ -781,7 +781,7 @@ struct NegotiationSheetView: View {
                         .font(Constants.Fonts.h2)
                         .foregroundStyle(Constants.Colors.black)
 
-                    Text("$\(chatInfo?.listing.originalPrice ?? "0")")
+                    Text(chatInfo?.listing.formattedPrice ?? "$0")
                         .font(Constants.Fonts.body1)
                         .foregroundStyle(Constants.Colors.black)
                 }

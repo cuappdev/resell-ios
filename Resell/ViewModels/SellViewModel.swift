@@ -39,6 +39,28 @@ extension SellView {
         @Published var activeSelectionField: SelectionField?
         @Published private(set) var isPublishing = false
         @Published var isShowingPublishError = false
+        /// Set after a successful publish; drives the `ListingPostedView` cover.
+        @Published var publishedListing: PublishedListing?
+        /// True while "View Listing" waits on the full post that `ProductDetailsView` needs.
+        @Published private(set) var isOpeningPublishedListing = false
+        @Published var isShowingOpenListingError = false
+
+        /// Snapshot of a just-published listing, captured before the form is reset.
+        struct PublishedListing: Identifiable {
+            let id = UUID()
+            let postID: String
+            let title: String
+            let price: Double
+            let coverImage: UIImage?
+
+            var formattedPrice: String {
+                Post.formattedPrice(price)
+            }
+        }
+
+        private var postPendingNavigation: Post?
+        /// Loads the full post in the background as soon as the posted screen appears.
+        private var publishedPostFetch: Task<Post?, Never>?
 
         private static let maxImages = 8
         private static let uploadImageMaxDimension: CGFloat = 512
@@ -179,12 +201,71 @@ extension SellView {
             defer { isPublishing = false }
 
             do {
-                _ = try await NetworkManager.shared.createPost(postBody: await postBody(userId: user.firebaseUid))
+                let response = try await NetworkManager.shared.createPost(postBody: await postBody(userId: user.firebaseUid))
                 NotificationCenter.default.post(name: Constants.Notifications.NewListingCreated, object: nil)
+
+                let listing = PublishedListing(
+                    postID: response.post.id,
+                    title: response.post.title,
+                    price: response.post.originalPrice,
+                    coverImage: selectedImages.first
+                )
                 resetForm()
+                publishedListing = listing
+                publishedPostFetch = Task { await fetchCreatedPost(id: listing.postID) }
             } catch {
                 NetworkManager.shared.logger.error("Error in SellView.ViewModel.publish: \(error)")
                 isShowingPublishError = true
+            }
+        }
+
+        /// Waits for the full post, retrying once if the background fetch failed, then dismisses
+        /// the posted screen and queues the details page, which the view pushes once the dismissal
+        /// finishes. Shows an error and keeps the screen up if the post still can't be loaded.
+        func viewPublishedListing() async {
+            guard let listing = publishedListing, !isOpeningPublishedListing else { return }
+            isOpeningPublishedListing = true
+            defer { isOpeningPublishedListing = false }
+
+            // The user may have tapped "Sell something else" while the post was loading.
+            guard let post = await loadPublishedPost(id: listing.postID) else {
+                if publishedListing?.id == listing.id { isShowingOpenListingError = true }
+                return
+            }
+            guard publishedListing?.id == listing.id else { return }
+
+            postPendingNavigation = post
+            dismissPublishedListing()
+        }
+
+        func dismissPublishedListing() {
+            publishedPostFetch?.cancel()
+            publishedPostFetch = nil
+            publishedListing = nil
+        }
+
+        /// Returns and clears the post queued by `viewPublishedListing()`.
+        func consumePendingNavigation() -> Post? {
+            defer { postPendingNavigation = nil }
+            return postPendingNavigation
+        }
+
+        /// Uses the background fetch's result when it succeeded, otherwise fetches again.
+        private func loadPublishedPost(id: String) async -> Post? {
+            if let prefetched = await publishedPostFetch?.value {
+                return prefetched
+            }
+            return await fetchCreatedPost(id: id)
+        }
+
+        /// The create endpoint returns a slimmer `Listing`, so the full `Post` that
+        /// `ProductDetailsView` needs is fetched separately.
+        private func fetchCreatedPost(id: String) async -> Post? {
+            do {
+                return try await NetworkManager.shared.getPostByID(id: id).post
+            } catch {
+                NetworkManager.shared.logger.error("Error in SellView.ViewModel.fetchCreatedPost: \(error)")
+                return nil
             }
         }
 

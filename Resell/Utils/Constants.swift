@@ -28,6 +28,7 @@ struct Constants {
         static let tint = Color(red: 0/255, green: 0/255, blue: 0/255, opacity: 20/100)
         static let wash = Color(red: 244/255, green: 244/255, blue: 244/255)
         static let white = Color(red: 255/255, green: 255/255, blue: 255/255)
+        static let captionTextPurple = Color(red: 94/255, green: 59/255, blue: 201/255)
         
         // filter colors
         static let filterGray = Color(red: 214/255, green: 214/255, blue: 214/255)
@@ -44,6 +45,11 @@ struct Constants {
         static let tabBarGlassTint = Color(red: 0/255, green: 0/255, blue: 0/255, opacity: 6/100)
         /// Keeps busy content behind the tab bar from showing through its icons.
         static let tabBarGlassBacking = Color(red: 255/255, green: 255/255, blue: 255/255, opacity: 70/100)
+
+        /// Stops of the purple → pink → orange gradient used in the Resell bag artwork.
+        static let resellGradientPurple = Color(red: 164/255, green: 98/255, blue: 230/255)
+        static let resellGradientPink = Color(red: 209/255, green: 111/255, blue: 192/255)
+        static let resellGradientOrange = Color(red: 224/255, green: 160/255, blue: 99/255)
 
         // Gradients
         static let resellGradient = LinearGradient(stops: [
@@ -77,6 +83,7 @@ struct Constants {
         static let h1 = Font.custom("Rubik-Medium", size: 32)
         static let h2 = Font.custom("Rubik-Medium", size: 22)
         static let h3 = Font.custom("Rubik-Medium", size: 20)
+        static let h4 = Font.custom("Rubik-Bold", size: 30)
 
         // Body
         static let body1 = Font.custom("Rubik-Regular", size: 18)
@@ -89,6 +96,7 @@ struct Constants {
         static let title4 = Font.custom("Rubik-Regular", size: 14)
         static let subtitle1 = Font.custom("Rubik-Regular", size: 12)
         static let subtitle2 = Font.custom("Rubik-Medium", size: 12)
+        static let subtitle3 = Font.custom("Rubik-Regular", size: 15)
 
         // Tab bar
         static let badge = Font.custom("Roboto-Medium", size: 10)
