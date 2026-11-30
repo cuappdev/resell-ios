@@ -79,6 +79,9 @@ struct ExploreView: View {
         .task {
             await loadExploreContent()
         }
+        .refreshable {
+            await loadExploreContent(forceRefresh: true)
+        }
         .onChange(of: homeViewModel.savedItems) { _ in
             exploreViewModel.applyKnownSaveCounts()
         }
@@ -221,10 +224,12 @@ struct ExploreView: View {
 
     // MARK: - Private Methods
 
-    private func loadExploreContent() async {
-        async let saved: () = homeViewModel.getSavedPosts()
-        async let recent: () = recentlyViewed.loadPreviewPosts()
-        async let explore: () = exploreViewModel.loadAll()
+    /// Loads every section of the page. `forceRefresh` skips each section's cache, for
+    /// pull-to-refresh.
+    private func loadExploreContent(forceRefresh: Bool = false) async {
+        async let saved: () = homeViewModel.getSavedPosts(forceRefresh: forceRefresh)
+        async let recent: () = recentlyViewed.loadPreviewPosts(forceRefresh: forceRefresh)
+        async let explore: () = exploreViewModel.loadAll(forceRefresh: forceRefresh)
         await saved
         await recent
         await explore
