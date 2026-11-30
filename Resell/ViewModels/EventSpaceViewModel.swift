@@ -77,7 +77,9 @@ final class EventSpaceViewModel: ObservableObject {
                 }
 
                 let knownIDs = Set(posts.map(\.id))
-                posts.append(contentsOf: response.posts.filter { !knownIDs.contains($0.id) })
+                let newPosts = response.posts.filter { !knownIDs.contains($0.id) }
+                CachedImageView.prefetchCoverImages(for: newPosts)
+                posts.append(contentsOf: newPosts)
                 page = nextPage
             } catch {
                 NetworkManager.shared.logger.error("Failed to load more event posts for \(self.event.tag): \(error)")

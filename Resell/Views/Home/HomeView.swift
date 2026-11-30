@@ -124,7 +124,11 @@ struct HomeView: View {
             }
             .padding(.bottom, 4)
 
-            ProductsGalleryView(items: viewModel.filteredItems, onScrollToBottom: loadMorePosts)
+            ProductsGalleryView(
+                items: viewModel.filteredItems,
+                isLoadingMore: viewModel.isFetchingMore || filtersViewModel.isFetchingNextPage,
+                onScrollToBottom: loadMorePosts
+            )
         }
     }
 

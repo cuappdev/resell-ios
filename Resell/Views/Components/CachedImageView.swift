@@ -25,19 +25,19 @@ struct CachedImageView: View {
         self.imageURL = imageURL
     }
     
-    private let targetSize: CGSize = {
+    /// Downsamples to twice a gallery cell's width, so cells decode a small bitmap instead
+    /// of the full-size upload. Prefetching uses the same processor so its cache key matches.
+    private static let downsampler: DownsamplingImageProcessor = {
         let cellWidth = (UIScreen.main.bounds.width - 68) / 2
-        return CGSize(width: cellWidth * 2, height: cellWidth * 2)
+        return DownsamplingImageProcessor(size: CGSize(width: cellWidth * 2, height: cellWidth * 2))
     }()
-    
+
     var body: some View {
         KFImage(imageURL)
             .placeholder {
                 ShimmerView()
             }
-            .setProcessor(
-                DownsamplingImageProcessor(size: targetSize)
-            )
+            .setProcessor(Self.downsampler)
             .cacheOriginalImage()
             .fade(duration: 0.2)
             .onSuccess { result in
@@ -51,5 +51,24 @@ struct CachedImageView: View {
             }
             .resizable()
             .aspectRatio(contentMode: .fill)
+    }
+}
+
+// MARK: - Prefetching
+
+extension CachedImageView {
+
+    /// Downloads and downsamples the cover image of each post into the shared cache ahead of
+    /// time, so cells for a freshly loaded page show their image as soon as they scroll in.
+    ///
+    /// Only the first image of each post is fetched, matching what the gallery shows.
+    static func prefetchCoverImages(for posts: [Post]) {
+        let urls = posts.compactMap { $0.images.first.flatMap(URL.init(string:)) }
+        guard !urls.isEmpty else { return }
+
+        ImagePrefetcher(
+            urls: urls,
+            options: [.processor(downsampler), .cacheOriginalImage]
+        ).start()
     }
 }

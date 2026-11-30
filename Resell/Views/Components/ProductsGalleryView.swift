@@ -20,38 +20,36 @@ struct ProductsGalleryView: View {
     let column2: [Post]
 
     let onScrollToBottom: (() -> Void)?
+    let isLoadingMore: Bool
+
+    /// IDs of the trailing posts whose appearance asks for the next page.
+    private let loadMoreTriggerIDs: Set<String>
+
+    /// How many posts from the end of the list start loading the next page. Across two
+    /// columns this is about a screen of lead, so the next page usually lands before the
+    /// user reaches the bottom.
+    private static let loadMoreThreshold = 12
 
     // MARK: Init
 
-    init(items: [Post], onScrollToBottom: (() -> Void)? = nil) {
+    init(items: [Post], isLoadingMore: Bool = false, onScrollToBottom: (() -> Void)? = nil) {
         self.items = items
         let (items1, items2): ([Post], [Post]) = items.splitIntoTwo()
         self.column1 = items1
         self.column2 = items2
+        self.isLoadingMore = isLoadingMore
         self.onScrollToBottom = onScrollToBottom
+        self.loadMoreTriggerIDs = onScrollToBottom == nil
+            ? []
+            : Set(items.suffix(Self.loadMoreThreshold).map(\.id))
     }
 
     // MARK: UI
 
     var body: some View {
-        HStack(alignment: .top, spacing: 20) {
-            LazyVStack(spacing: 10) {
-                ForEach(column1, id: \.id) { post in
-                    ProductGalleryCell(selectedItem: $selectedItem, post: post, savedCell: false)
-                        .onAppear {
-                            checkAndLoadMore(for: post)
-                        }
-                }
-            }
-            
-            LazyVStack(spacing: 10) {
-                ForEach(column2, id: \.id) { post in
-                    ProductGalleryCell(selectedItem: $selectedItem, post: post, savedCell: false)
-                        .onAppear {
-                            checkAndLoadMore(for: post)
-                        }
-                }
-            }
+        VStack(spacing: 0) {
+            columns
+            loadingMoreFooter
         }
         .padding(.horizontal, Constants.Spacing.horizontalPadding)
         .padding(.bottom, Constants.Spacing.horizontalPadding)
@@ -61,18 +59,39 @@ struct ProductsGalleryView: View {
             selectedItem = nil
         }
     }
-    
+
+    private var columns: some View {
+        HStack(alignment: .top, spacing: 20) {
+            column(column1)
+            column(column2)
+        }
+    }
+
+    private func column(_ posts: [Post]) -> some View {
+        LazyVStack(spacing: 10) {
+            ForEach(posts, id: \.id) { post in
+                ProductGalleryCell(selectedItem: $selectedItem, post: post, savedCell: false)
+                    .onAppear {
+                        loadMoreIfNeeded(for: post)
+                    }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var loadingMoreFooter: some View {
+        if isLoadingMore {
+            ProgressView()
+                .frame(maxWidth: .infinity)
+                .padding(.top, Constants.Spacing.spacing16)
+        }
+    }
+
     // MARK: - Private Methods
-    
-    private func checkAndLoadMore(for post: Post) {
-        guard let index = items.firstIndex(where: { $0.id == post.id }) else {
-            return
-        }
-        
-        let threshold = items.count - 5
-        if index >= threshold {
-            onScrollToBottom?()
-        }
+
+    private func loadMoreIfNeeded(for post: Post) {
+        guard loadMoreTriggerIDs.contains(post.id) else { return }
+        onScrollToBottom?()
     }
 
     private func navigateToProductDetails(post: Post) {

@@ -61,7 +61,8 @@ class HomeViewModel: ObservableObject {
     private var allItems: [Post] = []
     private var page = 1
     private var hasMorePages = true
-    private var isFetchingMore = false
+    /// True while the next page of the unfiltered feed is loading.
+    @Published private(set) var isFetchingMore = false
     
     // MARK: - Caching Properties
     private var hasLoadedInitialData = false
@@ -149,6 +150,7 @@ class HomeViewModel: ObservableObject {
                     return
                 }
                 
+                CachedImageView.prefetchCoverImages(for: newPosts)
                 allItems.append(contentsOf: newPosts)
                 
                 if selectedFilter == ["Recent"] && !isFilteredFeed {
