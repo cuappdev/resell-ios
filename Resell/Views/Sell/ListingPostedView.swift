@@ -12,6 +12,9 @@ struct ListingPostedView: View {
     // MARK: - Properties
 
     let listing: SellView.ViewModel.PublishedListing
+    /// Shows a spinner on "View Listing" while the full post loads.
+    let isOpeningListing: Bool
+    @Binding var isShowingOpenListingError: Bool
     let onViewListing: () -> Void
     let onSellSomethingElse: () -> Void
 
@@ -63,6 +66,11 @@ struct ListingPostedView: View {
                 .ignoresSafeArea()
         }
         .task { await playEntranceAnimation() }
+        .alert("Couldn't open your listing", isPresented: $isShowingOpenListingError) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Your listing is posted. Check your connection and try again.")
+        }
     }
 
     private var bagWithCheckmark: some View {
@@ -174,16 +182,21 @@ struct ListingPostedView: View {
     private var actionButtons: some View {
         VStack(spacing: Constants.Spacing.spacing12) {
             Button(action: onViewListing) {
-                Text("View Listing")
-                    .font(Constants.Fonts.title1)
-                    .foregroundStyle(Constants.Colors.white)
-                    .frame(maxWidth: 200, minHeight: 48)
-                    .background(Constants.Colors.resellPurple)
-                    .clipShape(RoundedRectangle(cornerRadius: 30))
+                ZStack {
+                    if isOpeningListing {
+                        ProgressView()
+                            .tint(Constants.Colors.white)
+                    } else {
+                        Text("View Listing")
+                    }
+                }
+                .font(Constants.Fonts.title1)
+                .foregroundStyle(Constants.Colors.white)
+                .frame(maxWidth: 200, minHeight: 48)
+                .background(Constants.Colors.resellPurple)
+                .clipShape(RoundedRectangle(cornerRadius: 30))
             }
             .buttonStyle(.plain)
-            .disabled(listing.post == nil)
-            .opacity(listing.post == nil ? 0.45 : 1)
 
             Button(action: onSellSomethingElse) {
                 Text("Sell something else")

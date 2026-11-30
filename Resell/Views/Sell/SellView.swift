@@ -92,7 +92,9 @@ struct SellView: View {
         .fullScreenCover(item: $viewModel.publishedListing, onDismiss: pushPendingProductDetails) { listing in
             ListingPostedView(
                 listing: listing,
-                onViewListing: viewModel.viewPublishedListing,
+                isOpeningListing: viewModel.isOpeningPublishedListing,
+                isShowingOpenListingError: $viewModel.isShowingOpenListingError,
+                onViewListing: { Task { await viewModel.viewPublishedListing() } },
                 onSellSomethingElse: viewModel.dismissPublishedListing
             )
         }
