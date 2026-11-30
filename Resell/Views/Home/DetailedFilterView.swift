@@ -72,6 +72,9 @@ struct DetailedFilterView: View {
         .task {
             await loadCategoryPosts()
         }
+        .refreshable {
+            await refreshCategoryPosts()
+        }
         .onChange(of: isSearchExpanded, perform: handleSearchExpansionChange)
         .navigationBarBackButtonHidden(true)
         .toolbar {
@@ -142,6 +145,14 @@ struct DetailedFilterView: View {
             filtersViewModel.clearFilterSearch()
         } catch {
             NetworkManager.shared.logger.error("Error in DetailedFilterView.loadCategoryPosts: \(error)")
+        }
+    }
+
+    /// Reloads the first page under the applied filters, then reruns any search on top of it.
+    private func refreshCategoryPosts() async {
+        await filtersViewModel.refreshFilteredPosts(homeViewModel: viewModel)
+        if isShowingSearchResults {
+            filtersViewModel.searchWithinFilter(query: searchText)
         }
     }
 
