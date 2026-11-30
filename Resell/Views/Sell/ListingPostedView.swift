@@ -7,9 +7,6 @@
 
 import SwiftUI
 
-/// Celebration screen shown after a listing publishes: the Resell bag springs in,
-/// a checkmark draws on inside it, rings and confetti burst out and fade, then the
-/// copy, listing card and actions follow.
 struct ListingPostedView: View {
 
     // MARK: - Properties
@@ -28,7 +25,7 @@ struct ListingPostedView: View {
         static func < (lhs: Self, rhs: Self) -> Bool { lhs.rawValue < rhs.rawValue }
     }
 
-    /// Native size of the `resell-bag` artwork, and where the checkmark sits inside it.
+    /// Native size of the `resell-bag`, and where the checkmark sits inside it.
     private enum BagLayout {
         static let size = CGSize(width: 102, height: 133)
         static let checkmarkSize = CGSize(width: 47, height: 36)
@@ -125,7 +122,7 @@ struct ListingPostedView: View {
     private var postedText: some View {
         VStack(spacing: Constants.Spacing.spacing8) {
             Text("Listing Posted!")
-                .font(Constants.Fonts.h2)
+                .font(Constants.Fonts.h4)
                 .foregroundStyle(Constants.Colors.black)
 
             Text("Your \(listing.title) is live for \(listing.formattedPrice)")
@@ -190,7 +187,7 @@ struct ListingPostedView: View {
 
             Button(action: onSellSomethingElse) {
                 Text("Sell something else")
-                    .font(Constants.Fonts.title2)
+                    .font(Constants.Fonts.subtitle3)
                     .foregroundStyle(Constants.Colors.captionTextPurple)
                     .frame(maxWidth: .infinity, minHeight: 44)
             }
@@ -224,7 +221,7 @@ struct ListingPostedView: View {
     }
 }
 
-/// The `checkmark-no-circle` artwork as a path, so it can be drawn on with `trim`.
+/// The `checkmark-no-circle` image as a path, so it can be drawn on with `trim`.
 private struct CheckmarkShape: Shape {
 
     func path(in rect: CGRect) -> Path {
@@ -243,7 +240,7 @@ private struct CheckmarkShape: Shape {
     }
 }
 
-/// Animated values for one `burst` of celebration artwork.
+/// Animated values for one `burst` of the animation
 private struct BurstFrame {
     var scale: CGFloat = 0
     var opacity: Double = 0
@@ -261,8 +258,6 @@ private struct BurstModifier: ViewModifier {
     let toScale: CGFloat
     let delay: TimeInterval
 
-    /// Flips `delay` seconds after `isTriggered`, so the keyframes themselves never
-    /// need a zero-length delay keyframe (which can leave the view undrawn).
     @State private var isKeyframeTriggered = false
     @State private var fallbackPhase: FallbackPhase = .hidden
 

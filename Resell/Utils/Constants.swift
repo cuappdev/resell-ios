@@ -83,6 +83,7 @@ struct Constants {
         static let h1 = Font.custom("Rubik-Medium", size: 32)
         static let h2 = Font.custom("Rubik-Medium", size: 22)
         static let h3 = Font.custom("Rubik-Medium", size: 20)
+        static let h4 = Font.custom("Rubik-Bold", size: 30)
 
         // Body
         static let body1 = Font.custom("Rubik-Regular", size: 18)
@@ -95,6 +96,7 @@ struct Constants {
         static let title4 = Font.custom("Rubik-Regular", size: 14)
         static let subtitle1 = Font.custom("Rubik-Regular", size: 12)
         static let subtitle2 = Font.custom("Rubik-Medium", size: 12)
+        static let subtitle3 = Font.custom("Rubik-Regular", size: 15)
 
         // Tab bar
         static let badge = Font.custom("Roboto-Medium", size: 10)

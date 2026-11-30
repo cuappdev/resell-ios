@@ -36,25 +36,38 @@ struct SellView: View {
 
     @State private var selectionSheetHeights: [ViewModel.SelectionField: CGFloat] = [:]
 
+    private let formTopID = "sellFormTop"
+
     @Environment(\.displayScale) private var displayScale
 
     // MARK: - UI
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
-                header
+            ScrollViewReader { scrollProxy in
+                VStack(alignment: .leading, spacing: 24) {
+                    header
+                        .id(formTopID)
 
-                Group {
-                    photosSection
-                    formSection
+                    Group {
+                        photosSection
+                        formSection
+                    }
+                    .allowsHitTesting(!viewModel.isPublishing)
+
+                    publishButton
                 }
-                .allowsHitTesting(!viewModel.isPublishing)
-
-                publishButton
+                .padding(.horizontal, Constants.Spacing.horizontalPadding)
+                .padding(.vertical, 12)
+                .contentShape(Rectangle())
+                .endEditingOnTap()
+                // Jumps while the posted screen is still covering the form, so the
+                // user returns to a fresh form at the top without seeing the scroll.
+                .onChange(of: viewModel.publishedListing == nil) { isDismissed in
+                    guard isDismissed else { return }
+                    scrollProxy.scrollTo(formTopID, anchor: .top)
+                }
             }
-            .padding(.horizontal, Constants.Spacing.horizontalPadding)
-            .padding(.vertical, 12)
         }
         .scrollDismissesKeyboard(.interactively)
         .background(Constants.Colors.white)
@@ -147,8 +160,8 @@ struct SellView: View {
         let slot = PhotoSlotView(
             index: index,
             content: content,
-            onAdd: viewModel.addPhotoTapped,
-            onRemove: { viewModel.removeImage(at: index) }
+            onAdd: { endEditing(then: viewModel.addPhotoTapped) },
+            onRemove: { endEditing { viewModel.removeImage(at: index) } }
         )
 
         if content == .add {
@@ -268,7 +281,7 @@ struct SellView: View {
             value: viewModel.selection(for: field),
             placeholder: placeholder,
             isOptional: isOptional,
-            action: { viewModel.activeSelectionField = field }
+            action: { endEditing { viewModel.activeSelectionField = field } }
         )
     }
 
@@ -335,6 +348,12 @@ struct SellView: View {
         .buttonStyle(.purpleCapsule)
         .disabled(!viewModel.canPublish)
         .frame(maxWidth: .infinity)
+    }
+
+    /// Commits any in-progress title, price or description edit before `action`
+    private func endEditing(then action: () -> Void) {
+        UIApplication.shared.endEditing()
+        action()
     }
 
     private func pushPendingProductDetails() {
