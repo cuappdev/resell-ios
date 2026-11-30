@@ -126,10 +126,21 @@ struct HomeView: View {
 
             ProductsGalleryView(
                 items: viewModel.filteredItems,
-                isLoadingMore: viewModel.isFetchingMore || filtersViewModel.isFetchingNextPage,
-                onScrollToBottom: loadMorePosts
+                isLoadingMore: isLoadingMorePosts,
+                onScrollToBottom: canLoadMorePosts ? loadMorePosts : nil
             )
         }
+    }
+
+    private var canLoadMorePosts: Bool {
+        viewModel.isFilteredFeed || viewModel.isShowingRecentFeed
+    }
+
+    private var isLoadingMorePosts: Bool {
+        if viewModel.isFilteredFeed {
+            return filtersViewModel.isFetchingNextPage
+        }
+        return viewModel.isShowingRecentFeed && viewModel.isFetchingMore
     }
 
     private var inlineFilterButton: some View {

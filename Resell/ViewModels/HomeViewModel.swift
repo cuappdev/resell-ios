@@ -45,12 +45,18 @@ class HomeViewModel: ObservableObject {
     @Published var cardsLoaded: Bool = false
     @Published var selectedFilter: [String] = ["Recent"] {
         didSet {
-            if (selectedFilter == ["Recent"] && !isFilteredFeed) {
+            if isShowingRecentFeed {
                 filteredItems = allItems
             } else {
                 filterPosts()
             }
         }
+    }
+
+    /// True while the feed shows the unfiltered "Recent" posts, the only feed that
+    /// `fetchMoreItems()` extends. Category chips load all their posts at once.
+    var isShowingRecentFeed: Bool {
+        selectedFilter == ["Recent"] && !isFilteredFeed
     }
     
     @Published var savedItems: [Post] = []
@@ -153,7 +159,7 @@ class HomeViewModel: ObservableObject {
                 CachedImageView.prefetchCoverImages(for: newPosts)
                 allItems.append(contentsOf: newPosts)
                 
-                if selectedFilter == ["Recent"] && !isFilteredFeed {
+                if isShowingRecentFeed {
                     filteredItems = allItems
                 }
                 
