@@ -27,7 +27,7 @@ struct SearchView: View {
             HStack(alignment: .center, spacing: 16) {
                 TextField("", text: $searchText, prompt: Text("What are you looking for?").foregroundColor(Constants.Colors.secondaryGray))
                     .font(Constants.Fonts.body2)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
                     .submitLabel(.search)
                     .padding(12)
                     .background(Constants.Colors.wash)
@@ -43,7 +43,7 @@ struct SearchView: View {
                     Image(systemName: "xmark")
                         .resizable()
                         .frame(width: 14, height: 14)
-                        .foregroundStyle(Constants.Colors.black)
+                        .foregroundStyle(Constants.Colors.textPrimary)
                 }
             }
             .padding(Constants.Spacing.horizontalPadding)
@@ -71,7 +71,7 @@ struct SearchView: View {
             }
         }
         .navigationBarBackButtonHidden()
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .loadingView(isLoading: searchViewModel.isLoading)
         .onChange(of: isFocused) { newValue in
             searchViewModel.isSearching = newValue
@@ -82,7 +82,7 @@ struct SearchView: View {
         VStack {
             Text("No results")
                 .font(Constants.Fonts.h2)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
                 .padding(.bottom, 12)
 
             Text("Try another search or")

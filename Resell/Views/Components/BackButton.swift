@@ -20,13 +20,13 @@ struct BackButton: View {
         case systemChevronResizable(width: CGFloat, height: CGFloat)
         /// Asset image (e.g. `chevron.left`, `chevron.left.white`) with explicit size.
         /// `tint` on the style is used only when the view-level `tint` is nil.
-        case assetChevron(name: String, size: CGSize, tint: Color = Constants.Colors.black)
+        case assetChevron(name: String, size: CGSize, tint: Color = Constants.Colors.textPrimary)
     }
 
     // MARK: - Properties
 
     var style: Style = .systemChevron
-    /// Overrides the chevron color. Defaults to black for light chrome surfaces;
+    /// Overrides the chevron color. Defaults to `textPrimary`;
     /// pass an adaptive color over photo heroes.
     var tint: Color? = nil
     /// Size of the tappable rect surrounding the chevron. Defaults to 44x44 (Apple HIG minimum).
@@ -62,7 +62,7 @@ struct BackButton: View {
         case .assetChevron(_, _, let styleTint):
             return styleTint
         case .systemChevron, .systemChevronResizable:
-            return Constants.Colors.black
+            return Constants.Colors.textPrimary
         }
     }
 

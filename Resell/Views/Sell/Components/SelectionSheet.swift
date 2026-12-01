@@ -78,7 +78,7 @@ struct SelectionSheet: View {
         .fixedSize(horizontal: false, vertical: true)
         .frame(minHeight: 0, maxHeight: .infinity, alignment: .top)
         .ignoresSafeArea(.container, edges: .bottom)
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .presentationDetents([.height(detentHeight)])
         .presentationDragIndicator(.hidden)
         .presentationCornerRadius(SelectionSheetLayout.cornerRadius)
@@ -92,7 +92,7 @@ struct SelectionSheet: View {
 
             Text(title)
                 .font(Constants.Fonts.h2)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
         }
     }
 
@@ -113,7 +113,7 @@ struct SelectionSheet: View {
         } label: {
             Text(option)
                 .font(Constants.Fonts.title4)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
                 .padding(SelectionSheetLayout.chipPadding)
                 .outlinedCapsule(
                     isSelected ? AnyShapeStyle(Constants.Colors.resellGradient) : AnyShapeStyle(Constants.Colors.stroke),

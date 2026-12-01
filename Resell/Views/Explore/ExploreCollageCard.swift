@@ -51,7 +51,7 @@ struct ExploreCollageCard: View {
     private var titleLabel: some View {
         Text(subtitle.map { $0.isEmpty ? title : "\(title) • \($0)" } ?? title)
             .font(Constants.Fonts.title2)
-            .foregroundStyle(Constants.Colors.black)
+            .foregroundStyle(Constants.Colors.textPrimary)
             .lineLimit(1)
     }
 

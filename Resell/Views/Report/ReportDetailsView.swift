@@ -20,7 +20,7 @@ struct ReportDetailsView: View {
         VStack {
             Text(viewModel.selectedOption)
                 .font(Constants.Fonts.title1)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
                 .padding(.top, 32)
 
             Text("Please provide more details about the \(viewModel.reportType)")
@@ -30,7 +30,7 @@ struct ReportDetailsView: View {
 
             TextEditor(text: $viewModel.reportDetailsText)
                 .font(Constants.Fonts.body2)
-                .foregroundColor(Constants.Colors.black)
+                .foregroundColor(Constants.Colors.textPrimary)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
                 .scrollContentBackground(.hidden)
@@ -52,7 +52,7 @@ struct ReportDetailsView: View {
             .padding(.bottom, Constants.Spacing.horizontalPadding)
         }
         .padding(.horizontal, Constants.Spacing.horizontalPadding)
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .navigationBarBackButtonHidden(true)
         .toolbar {
             ToolbarItem(placement: .navigationBarLeading) {
@@ -61,7 +61,7 @@ struct ReportDetailsView: View {
             ToolbarItem(placement: .principal) {
                 Text("Report \(viewModel.reportType)")
                     .font(Constants.Fonts.h3)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
             }
         }
         .loadingView(isLoading: viewModel.isLoading)

@@ -45,7 +45,7 @@ struct EventSpaceView: View {
                 emptyFeedMessage
             }
         }
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .ignoresSafeArea(edges: .top)
         .refreshable {
             await viewModel.loadPosts(forceRefresh: true)
@@ -100,7 +100,7 @@ struct EventSpaceView: View {
         VStack(alignment: .leading, spacing: sheetTitleSpacing) {
             Text("Shop by Item")
                 .font(Constants.Fonts.h2)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
                 .padding(.horizontal, Constants.Spacing.horizontalPadding)
 
             feed
@@ -109,7 +109,7 @@ struct EventSpaceView: View {
         // At least a screen tall so the banner can scroll away even when the
         // event has only a few listings.
         .frame(maxWidth: .infinity, minHeight: UIScreen.height, alignment: .topLeading)
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .clipShape(
             UnevenRoundedRectangle(
                 topLeadingRadius: sheetCornerRadius,

@@ -17,8 +17,11 @@ class SettingsViewModel: ObservableObject {
     @Published var didShowLogoutView: Bool = false
     @Published var didShowWebView: Bool = false
 
+    @AppStorage(AppearancePreference.storageKey) var appearance: AppearancePreference = .system
+
     var settings: [Settings] = [
         .accountSettings,
+        .appearance,
         // MARK: Omit notifications for release
         //        .notifications,
         .sendFeedback,
@@ -83,6 +86,7 @@ enum Settings {
     case editProfile
     case deleteAccount
     case accountSettings
+    case appearance
 //    case notifications
     case sendFeedback
     case blockedUsers

@@ -55,7 +55,7 @@ struct SwipeableRow<Content: View>: View {
                         .clipShape(.rect(cornerRadius: 15))
                 }
             }
-            .background(isDeleted ? Constants.Colors.errorRed : Constants.Colors.white)
+            .background(isDeleted ? Constants.Colors.errorRed : Constants.Colors.background)
             .clipShape(.rect(cornerRadius: 15))
 
             content

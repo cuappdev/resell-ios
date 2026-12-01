@@ -100,7 +100,7 @@ struct ExpandableAddButton: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .clipShape(.capsule)
         .overlay {
             RoundedRectangle(cornerRadius: 25)

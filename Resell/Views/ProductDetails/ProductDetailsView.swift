@@ -32,7 +32,7 @@ struct ProductDetailsView: View {
         if isToolbarOverHero {
             return heroPrefersLightIcons ? Constants.Colors.white : Constants.Colors.black
         }
-        return Constants.Colors.black
+        return Constants.Colors.textPrimary
     }
 
     private var toolbarIconShadow: Color {
@@ -79,7 +79,7 @@ struct ProductDetailsView: View {
 
                     detailsView
                         .padding(.top, 8)
-                        .background(Constants.Colors.white)
+                        .background(Constants.Colors.background)
                         .clipShape(
                             UnevenRoundedRectangle(
                                 topLeadingRadius: detailsCornerRadius,
@@ -107,7 +107,7 @@ struct ProductDetailsView: View {
                 .zIndex(2)
             }
         }
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         // Pull content up to counteract NavigationStack's safe area inset
         .padding(.top, -topSafeArea)
         .ignoresSafeArea(edges: .top)
@@ -205,7 +205,7 @@ struct ProductDetailsView: View {
             }
         }
         .tabViewStyle(PageTabViewStyle(indexDisplayMode: .never))
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
     }
 
     private var optionsButton: some View {
@@ -280,13 +280,13 @@ struct ProductDetailsView: View {
         HStack {
             Text(viewModel.item?.title ?? "")
                 .font(Constants.Fonts.h2)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
 
             Spacer()
 
             Text(viewModel.item?.formattedPrice ?? "$0")
                 .font(Constants.Fonts.h2)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
         }
     }
 
@@ -315,12 +315,12 @@ struct ProductDetailsView: View {
 
                     Text(viewModel.item?.user?.username ?? "")
                         .font(Constants.Fonts.body2)
-                        .foregroundStyle(Constants.Colors.black)
+                        .foregroundStyle(Constants.Colors.textPrimary)
                         .lineLimit(1)
 
                     if !viewModel.isMyPost() {
                         Text("•")
-                            .foregroundStyle(Constants.Colors.black)
+                            .foregroundStyle(Constants.Colors.textPrimary)
                             .font(Constants.Fonts.body2)
                         
                         Button {
@@ -352,14 +352,14 @@ struct ProductDetailsView: View {
     private var itemDescriptionView: some View {
         Text(viewModel.item?.description ?? "")
             .font(Constants.Fonts.body2)
-            .foregroundStyle(Constants.Colors.black)
+            .foregroundStyle(Constants.Colors.textPrimary)
     }
 
     private var similarItemsView: some View {
         VStack(alignment: .leading) {
             Text("Similar Items")
                 .font(Constants.Fonts.title1)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
 
             HStack {
                 let imageSize = (UIScreen.width - 72) / 4
@@ -423,7 +423,7 @@ struct ProductDetailsView: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: 18, height: 22)
-                .foregroundStyle(viewModel.isSaved ? Constants.Colors.resellPurple : Constants.Colors.black)
+                .foregroundStyle(viewModel.isSaved ? Constants.Colors.resellPurple : Constants.Colors.textPrimary)
                 .frame(width: 32, height: 32)
                 .contentShape(Rectangle())
         }
@@ -434,7 +434,7 @@ struct ProductDetailsView: View {
         VStack(spacing: 24) {
             Text("Delete Listing Permanently?")
                 .font(Constants.Fonts.h3)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
                 .multilineTextAlignment(.center)
                 .padding(.top, 48)
 
@@ -451,14 +451,14 @@ struct ProductDetailsView: View {
             } label: {
                 Text("Archive Only")
                     .font(Constants.Fonts.title1)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
             }
         }
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .presentationDetents([.height(200)])
         .presentationDragIndicator(.visible)
         .presentationCornerRadius(25)
-        .presentationBackground(Constants.Colors.white)
+        .presentationBackground(Constants.Colors.surface)
     }
 
     // MARK: - Functions

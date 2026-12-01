@@ -22,7 +22,7 @@ struct PriceInputView: View {
         VStack {
             Text(titleText)
                 .font(Constants.Fonts.h3)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 36)
 
@@ -34,7 +34,7 @@ struct PriceInputView: View {
                     .foregroundStyle(Constants.Colors.secondaryGray)
                 Text(price)
                     .font(.custom("Rubik-Regular", size: 36))
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
                     .padding(.horizontal, 16)
                     .frame(width: 150, height: 60)
                     .background(Constants.Colors.wash)
@@ -54,7 +54,7 @@ struct PriceInputView: View {
             }
         }
         .padding(.top, UIScreen.height < 700 ? 0 : 48)
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
     }
     
     // MARK: This should probably be refactored...
@@ -173,8 +173,8 @@ struct NumericButton: View {
             Text(title)
                 .font(.custom("Rubik-Medium", size: 24))
                 .frame(width: 50, height: 50)
-                .foregroundColor(Constants.Colors.black)
-                .background(Constants.Colors.white)
+                .foregroundColor(Constants.Colors.textPrimary)
+                .background(Constants.Colors.background)
                 .cornerRadius(25)
         }
     }

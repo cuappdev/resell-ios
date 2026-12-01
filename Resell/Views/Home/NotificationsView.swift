@@ -53,12 +53,12 @@ struct NotificationsView: View {
                         if let items = viewModel.groupedFilteredNotifications[section], !items.isEmpty {
                             Text(section.rawValue)
                                 .font(.custom("Rubik-Medium", size: 18))
-                                .foregroundColor(Constants.Colors.black)
+                                .foregroundColor(Constants.Colors.textPrimary)
                                 .textCase(nil)
                                 .padding(.leading, 8)
                                 .padding(.top, 5)
                                 .listRowSeparator(.hidden)
-                                .listRowBackground(Constants.Colors.white)
+                                .listRowBackground(Constants.Colors.background)
                             ForEach(items) { notification in
                                 notificationView(for: notification)
                                     .listRowInsets(EdgeInsets())
@@ -70,7 +70,7 @@ struct NotificationsView: View {
                 .listStyle(.plain)
                 .listRowSeparator(.hidden)
                 .scrollContentBackground(.hidden)
-                .background(Constants.Colors.white)
+                .background(Constants.Colors.background)
                 .refreshable {
                     viewModel.fetchNotifications()
                 }
@@ -78,7 +78,7 @@ struct NotificationsView: View {
                 VStack (alignment: .center, spacing: 16) {
                     Text("You're all caught up!")
                         .font(.custom("Rubik-Medium", size: 22))
-                        .foregroundStyle(.black)
+                        .foregroundStyle(Constants.Colors.textPrimary)
                     Text("No new notifications right now")
                         .font(.custom("Rubik", size: 18))
                         .foregroundStyle(.gray)
@@ -89,7 +89,7 @@ struct NotificationsView: View {
                 VStack (alignment: .center, spacing: 16) {
                     Text("Something went wrong!")
                         .font(.custom("Rubik-Medium", size: 22))
-                        .foregroundStyle(.black)
+                        .foregroundStyle(Constants.Colors.textPrimary)
                     Text("Please try again. If this problem persists, feel free to let us know")
                         .font(.custom("Rubik", size: 18))
                         .foregroundStyle(.gray)
@@ -105,7 +105,7 @@ struct NotificationsView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .navigationBarBackButtonHidden(true)
         .toolbar {
             ToolbarItem(placement: .navigationBarLeading) {
@@ -115,7 +115,7 @@ struct NotificationsView: View {
             ToolbarItem(placement: .principal) {
                 Text("Notifications")
                     .font(Constants.Fonts.h3)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
             }
         }
         .onAppear {
@@ -207,7 +207,7 @@ struct NotificationsView: View {
             handleNotificationTap(notification)
         }
         .listRowBackground(
-            (notification.read ? Constants.Colors.white : Constants.Colors.resellPurple.opacity(0.1))
+            (notification.read ? Constants.Colors.background : Constants.Colors.resellPurple.opacity(0.1))
         )
         .swipeActions(edge: .leading, allowsFullSwipe: true) {
             Button(action: {

@@ -113,14 +113,14 @@ struct ExploreTrendingSection: View {
         HStack(spacing: 6) {
             Text("Trending in \(viewModel.selectedTrendingCategory.title)")
                 .font(Constants.Fonts.h2)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
                 .allowsTightening(true)
 
             Image(systemName: "chevron.down")
                 .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -156,7 +156,7 @@ private struct ExploreSectionHeader: View {
         HStack {
             Text(title)
                 .font(Constants.Fonts.h2)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
 
             Spacer()
 
@@ -224,7 +224,7 @@ private struct ExplorePostCard: View {
 
                 Text(post.title)
                     .font(Constants.Fonts.title3)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
                     .lineLimit(1)
                     .frame(width: ExploreRailLayout.cardWidth, alignment: .leading)
 

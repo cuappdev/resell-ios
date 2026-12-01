@@ -26,7 +26,7 @@ struct DraggableSheetView<Content: View>: View {
                 .frame(maxWidth: .infinity)
                 .background(
                     RoundedRectangle(cornerRadius: 40)
-                        .fill(Color.white)
+                        .fill(Constants.Colors.surface)
                 )
                 .offset(y: startY + dragOffset + lastDragOffset)
                 .gesture(

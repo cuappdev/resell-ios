@@ -407,7 +407,7 @@ struct MonthCalendarView: View {
         } else if day.isPast {
             return Constants.Colors.secondaryGray.opacity(0.5)
         } else {
-            return Constants.Colors.black
+            return Constants.Colors.textPrimary
         }
     }
 }
@@ -505,12 +505,12 @@ struct MonthPickerHeader: View {
                     HStack(spacing: 6) {
                         Text(monthName)
                             .font(Constants.Fonts.h2)
-                            .foregroundStyle(Constants.Colors.black)
+                            .foregroundStyle(Constants.Colors.textPrimary)
                             .contentTransition(.numericText())
 
                         Image(systemName: "chevron.down")
                             .font(.system(size: 12, weight: .semibold))
-                            .foregroundStyle(Constants.Colors.black)
+                            .foregroundStyle(Constants.Colors.textPrimary)
                             .rotationEffect(.degrees(showCalendar ? 180 : 0))
                     }
                     .padding(.horizontal, 12)

@@ -24,7 +24,7 @@ struct ReportOptionsView: View {
         VStack {
             Text("Why do you want to report this \(type)?")
                 .font(Constants.Fonts.title1)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
                 .padding(.top, 32)
 
             ForEach(viewModel.reportOptions, id: \.self) { option in
@@ -38,7 +38,7 @@ struct ReportOptionsView: View {
 
             Spacer()
         }
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .navigationBarBackButtonHidden(true)
         .toolbar {
             ToolbarItem(placement: .navigationBarLeading) {
@@ -47,7 +47,7 @@ struct ReportOptionsView: View {
             ToolbarItem(placement: .principal) {
                 Text("Report \(viewModel.reportType)")
                     .font(Constants.Fonts.h3)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
             }
         }
         .onAppear {
@@ -66,15 +66,15 @@ struct ReportOptionsView: View {
         HStack(alignment: .top, spacing: 0) {
             Text(option)
                 .font(Constants.Fonts.body1)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
 
             Spacer()
 
             Image(systemName: "chevron.right")
-                .foregroundColor(Constants.Colors.black)
+                .foregroundColor(Constants.Colors.textPrimary)
         }
         .padding(.horizontal, Constants.Spacing.horizontalPadding)
         .padding(.vertical, 18.5)
-        .background(Color.white)
+        .background(Constants.Colors.background)
     }
 }

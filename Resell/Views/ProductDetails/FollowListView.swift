@@ -53,7 +53,7 @@ struct FollowListView: View {
             
         }
 //        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .toolbar(.hidden, for: .navigationBar)
         .onAppear {
             loadData()
@@ -71,7 +71,7 @@ struct FollowListView: View {
             
             Text("@\(username)")
                 .font(Constants.Fonts.h3)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
             
             Spacer()
             
@@ -80,7 +80,7 @@ struct FollowListView: View {
         }
         .frame(height: 44)
         .padding(.horizontal, 24)
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
     }
     
     private var tabBar: some View {
@@ -92,7 +92,7 @@ struct FollowListView: View {
             } label: {
                 Text("\(followers.count) Followers")
                     .font(Constants.Fonts.title1)
-                    .foregroundColor(selectedTab == .followers ? Constants.Colors.black : Constants.Colors.inactiveGray)
+                    .foregroundColor(selectedTab == .followers ? Constants.Colors.textPrimary : Constants.Colors.inactiveGray)
             }
             
             Spacer()
@@ -104,12 +104,12 @@ struct FollowListView: View {
             } label: {
                 Text("\(following.count) Following")
                     .font(Constants.Fonts.title1)
-                    .foregroundColor(selectedTab == .following ? Constants.Colors.black : Constants.Colors.inactiveGray)
+                    .foregroundColor(selectedTab == .following ? Constants.Colors.textPrimary : Constants.Colors.inactiveGray)
             }
         }
         .frame(height: 44)
         .padding(.horizontal, 48)
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .overlay(alignment: .bottom) {
             GeometryReader { geo in
                 Rectangle()
@@ -145,7 +145,7 @@ struct FollowListView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(user.givenName)
                             .font(Constants.Fonts.title1)
-                            .foregroundColor(Constants.Colors.black)
+                            .foregroundColor(Constants.Colors.textPrimary)
                         
                         Text("@\(user.username)")
                             .font(Constants.Fonts.body2)
@@ -178,7 +178,7 @@ struct FollowListView: View {
                 .frame(width: 100, height: 36)
                 .background(
                     RoundedRectangle(cornerRadius: 18)
-                        .fill(isFollowing ? Constants.Colors.white : Constants.Colors.resellPurple)
+                        .fill(isFollowing ? Constants.Colors.background : Constants.Colors.resellPurple)
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: 18)

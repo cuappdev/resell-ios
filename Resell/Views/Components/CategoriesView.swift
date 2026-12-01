@@ -21,7 +21,7 @@ struct CategoriesView: View {
         VStack(alignment: .leading) {
             Text("Shop By Category")
                 .font(Constants.Fonts.h2)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
                 .padding(.leading, Constants.Spacing.horizontalPadding)
 
             ScrollView(.horizontal, showsIndicators: false) {
@@ -46,7 +46,7 @@ struct CategoriesView: View {
                 .font(Constants.Fonts.title4)
                 .frame(width: 80)
                 .multilineTextAlignment(.center)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
         }
         .padding(.trailing, 30)
     }

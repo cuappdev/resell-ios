@@ -44,7 +44,7 @@ struct AvailabilitySelectorView: View {
                 Button(action: goToPreviousPage) {
                     Image(systemName: "chevron.left")
                         .font(Constants.Fonts.h1)
-                        .foregroundColor(currentPage > 0 ? Constants.Colors.black : Constants.Colors.white)
+                        .foregroundColor(currentPage > 0 ? Constants.Colors.textPrimary : Color.clear)
                 }
                 .disabled(currentPage == 0)
 
@@ -53,7 +53,7 @@ struct AvailabilitySelectorView: View {
                 VStack {
                     Text(isEditing ? "When are you free to meet?" : "\(proposerName ?? "")'s Availability")
                         .font(Constants.Fonts.title1)
-                        .foregroundColor(Constants.Colors.black)
+                        .foregroundColor(Constants.Colors.textPrimary)
                         .padding(.top)
 
                     Text(isEditing ? "Click and drag cells to select meeting times" : "Select a 30-minute block to propose a meeting.")
@@ -68,7 +68,7 @@ struct AvailabilitySelectorView: View {
                 Button(action: goToNextPage) {
                     Image(systemName: "chevron.right")
                         .font(Constants.Fonts.h1)
-                        .foregroundColor(currentPage < paginatedDates.count - 1 ? Constants.Colors.black : Constants.Colors.secondaryGray)
+                        .foregroundColor(currentPage < paginatedDates.count - 1 ? Constants.Colors.textPrimary : Constants.Colors.secondaryGray)
                 }
                 .disabled(currentPage >= paginatedDates.count - 1)
             }
@@ -81,7 +81,7 @@ struct AvailabilitySelectorView: View {
                                 VStack {
                                     Text(time)
                                         .font(Constants.Fonts.title2)
-                                        .foregroundStyle(Constants.Colors.black)
+                                        .foregroundStyle(Constants.Colors.textPrimary)
                                         .multilineTextAlignment(.trailing)
                                     Spacer()
                                 }
@@ -97,7 +97,7 @@ struct AvailabilitySelectorView: View {
                                 VStack(spacing: 0) {
                                     Text(date.partBeforeComma)
                                         .font(Constants.Fonts.title4)
-                                        .foregroundStyle(Constants.Colors.black)
+                                        .foregroundStyle(Constants.Colors.textPrimary)
                                         .multilineTextAlignment(.center)
                                         .frame(height: 35)
                                         .padding(.bottom, 8)
@@ -171,7 +171,7 @@ struct AvailabilitySelectorView: View {
         }
         .padding(.horizontal)
         .padding(.top, 32)
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .onAppear(perform: initializeSelectedCells)
     }
 

@@ -61,7 +61,7 @@ struct PhotoSlotView: View {
             addCard
         case .empty:
             RoundedRectangle(cornerRadius: PhotoSlotLayout.cornerRadius)
-                .fill(Constants.Colors.white)
+                .fill(Constants.Colors.surface)
                 .overlay { dashedBorder(Constants.Colors.stroke) }
         }
     }

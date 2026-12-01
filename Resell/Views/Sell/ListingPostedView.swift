@@ -131,7 +131,7 @@ struct ListingPostedView: View {
         VStack(spacing: Constants.Spacing.spacing8) {
             Text("Listing Posted!")
                 .font(Constants.Fonts.h4)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
 
             Text("Your \(listing.title) is live for \(listing.formattedPrice)")
                 .font(Constants.Fonts.body2)
@@ -148,16 +148,16 @@ struct ListingPostedView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(listing.title)
                     .font(Constants.Fonts.title1)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
                     .lineLimit(1)
 
                 Text(listing.formattedPrice)
                     .font(Constants.Fonts.body2)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(Constants.Spacing.spacing12)
-            .background(Constants.Colors.white)
+            .background(Constants.Colors.surface)
         }
         .frame(width: cardWidth)
         .clipShape(RoundedRectangle(cornerRadius: cardCornerRadius))

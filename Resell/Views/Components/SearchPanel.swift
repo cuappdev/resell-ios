@@ -47,12 +47,12 @@ struct SearchPanel: View {
         }
         .background {
             RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                .fill(Constants.Colors.white)
+                .fill(Constants.Colors.surface)
                 .shadow(color: Constants.Colors.black.opacity(0.12), radius: 18, x: 0, y: 6)
         }
         .overlay {
             RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                .strokeBorder(Constants.Colors.black.opacity(0.06), lineWidth: 1)
+                .strokeBorder(Constants.Colors.hairline, lineWidth: 1)
         }
         .padding(.horizontal, Constants.Spacing.horizontalPadding)
         .frame(maxWidth: .infinity)
@@ -67,7 +67,7 @@ struct SearchPanel: View {
                     .foregroundColor(Constants.Colors.secondaryGray)
             )
             .font(Constants.Fonts.body2)
-            .foregroundStyle(Constants.Colors.black)
+            .foregroundStyle(Constants.Colors.textPrimary)
             .submitLabel(.search)
             .focused($isFocused)
             .onSubmit { onSubmit(text) }
@@ -75,7 +75,7 @@ struct SearchPanel: View {
             Button(action: onDismiss) {
                 Image(systemName: "xmark")
                     .font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
                     .frame(width: 32, height: 32)
                     .contentShape(Rectangle())
             }
@@ -99,7 +99,7 @@ struct SearchPanel: View {
 
                     Text(query)
                         .font(Constants.Fonts.body1)
-                        .foregroundStyle(Constants.Colors.black)
+                        .foregroundStyle(Constants.Colors.textPrimary)
 
                     Spacer()
                 }

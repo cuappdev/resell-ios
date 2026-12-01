@@ -99,11 +99,11 @@ struct CompletedTransactionView: View {
                 buyerReviewForm
             }
         }
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .navigationTitle("Completed Transaction")
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)
-        .toolbarBackground(Constants.Colors.white, for: .automatic)
+        .toolbarBackground(Constants.Colors.background, for: .automatic)
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
                 BackButton(style: .systemChevronResizable(width: 12, height: 20))
@@ -163,7 +163,7 @@ struct CompletedTransactionView: View {
                     VStack(alignment: .leading, spacing: 20) {
                         Text("Transaction Review")
                             .font(Constants.Fonts.h3)
-                            .foregroundColor(.black)
+                            .foregroundColor(Constants.Colors.textPrimary)
                         
                         starRatingView
                         
@@ -179,7 +179,7 @@ struct CompletedTransactionView: View {
                             TextEditor(text: $reviewFeedback)
                                 .frame(height: 140)
                                 .font(Constants.Fonts.body2)
-                                .foregroundColor(Constants.Colors.black)
+                                .foregroundColor(Constants.Colors.textPrimary)
                                 .padding(.horizontal, 12)
                                 .padding(.vertical, 8)
                                 .scrollContentBackground(.hidden)
@@ -214,7 +214,7 @@ struct CompletedTransactionView: View {
         VStack(alignment: .leading, spacing: 16) {
             Text("Purchase Summary")
                 .font(Constants.Fonts.h3)
-                .foregroundStyle(.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
             
             HStack(spacing: 16) {
                 // Post image
@@ -232,24 +232,24 @@ struct CompletedTransactionView: View {
                     HStack(spacing: 0) {
                         Text(transaction.post?.title ?? "Item")
                             .font(Constants.Fonts.title1)
-                            .foregroundColor(.black)
+                            .foregroundColor(Constants.Colors.textPrimary)
                         
                         Text(" • ")
                             .font(Constants.Fonts.body1)
-                            .foregroundColor(.black)
+                            .foregroundColor(Constants.Colors.textPrimary)
                         
                         Text(formattedAmount)
                             .font(Constants.Fonts.body1)
-                            .foregroundColor(Constants.Colors.black)
+                            .foregroundColor(Constants.Colors.textPrimary)
                     }
                     
                     Text("Sold by \(transaction.seller?.username ?? "Seller")")
                         .font(Constants.Fonts.body2)
-                        .foregroundColor(Constants.Colors.black)
+                        .foregroundColor(Constants.Colors.textPrimary)
                     
                     Text("Purchased \(formattedDate)")
                         .font(.custom("Rubik-Regular", size: 11))
-                        .foregroundColor(Constants.Colors.black)
+                        .foregroundColor(Constants.Colors.textPrimary)
                 }
             }
         }
@@ -296,7 +296,7 @@ struct CompletedTransactionView: View {
                 } label: {
                     Text(tag)
                         .font(.custom("Rubik-Regular", size: 14))
-                        .foregroundColor(isSelected ? Constants.Colors.resellPurple : Constants.Colors.black)
+                        .foregroundColor(isSelected ? Constants.Colors.resellPurple : Constants.Colors.textPrimary)
                         .padding(.horizontal, 16)
                         .padding(.vertical, 8)
                         .background(

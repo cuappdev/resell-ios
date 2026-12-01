@@ -24,7 +24,7 @@ struct SearchBar: View {
             .overlay {
                 HStack {
                     Image(systemName: "magnifyingglass")
-                        .foregroundStyle(.black)
+                        .foregroundStyle(Constants.Colors.textPrimary)
                         .padding(.leading, 16)
                     
                     if isEditable {
@@ -37,7 +37,7 @@ struct SearchBar: View {
                            
                            TextField("", text: textBinding)
                                .font(Constants.Fonts.body1)
-                               .foregroundColor(Constants.Colors.black)
+                               .foregroundColor(Constants.Colors.textPrimary)
                        }
                         
                         if !textBinding.wrappedValue.isEmpty {
@@ -52,7 +52,7 @@ struct SearchBar: View {
                     } else {
                         Text(placeholder)
                             .font(Constants.Fonts.body1)
-                            .foregroundColor(Constants.Colors.black)
+                            .foregroundColor(Constants.Colors.textPrimary)
                     }
                     
                     Spacer()

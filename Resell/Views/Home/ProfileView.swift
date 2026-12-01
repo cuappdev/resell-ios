@@ -27,7 +27,7 @@ struct ProfileView: View {
                 
                 Text("@\(currentUser.username)")
                     .font(Constants.Fonts.h3)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
                     .padding(.bottom, 4)
                 
                 Text(currentUser.givenName)
@@ -37,7 +37,7 @@ struct ProfileView: View {
                 
                 Text(currentUser.bio)
                     .font(Constants.Fonts.body2)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
                     .padding(.bottom, 28)
                     .padding(.horizontal, 24)
                     .lineLimit(3)
@@ -61,7 +61,7 @@ struct ProfileView: View {
                 }
             }
         }
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
                 Button {
@@ -80,7 +80,7 @@ struct ProfileView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 22, height: 22)
-                        .foregroundStyle(Constants.Colors.black)
+                        .foregroundStyle(Constants.Colors.textPrimary)
                 }
                 .accessibilityLabel("Availability settings")
             }
@@ -95,7 +95,7 @@ struct ProfileView: View {
     }
 
     private var profileImageView: some View {
-        Image(uiImage: currentUser.profilePic)
+        Image(profilePicture: currentUser.profilePic)
             .resizable()
             .scaledToFill()
             .frame(width: 90, height: 90)
@@ -127,14 +127,14 @@ struct ProfileView: View {
                 }
                 .foregroundStyle(
                     viewModel.selectedTab == tab
-                        ? Constants.Colors.black
+                        ? Constants.Colors.textPrimary
                         : Constants.Colors.inactiveGray
                 )
 
                 Rectangle()
                     .fill(
                         viewModel.selectedTab == tab
-                            ? Constants.Colors.black
+                            ? Constants.Colors.textPrimary
                             : Constants.Colors.stroke
                     )
                     .frame(height: viewModel.selectedTab == tab ? 2 : 1)

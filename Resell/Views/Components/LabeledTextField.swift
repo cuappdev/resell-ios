@@ -27,7 +27,7 @@ struct LabeledTextField: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(label)
                 .font(Constants.Fonts.title1)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
 
             if isMultiLine {
                 ZStack(alignment: .topLeading) {
@@ -41,7 +41,7 @@ struct LabeledTextField: View {
 
                     TextEditor(text: $text)
                         .font(Constants.Fonts.body2)
-                        .foregroundColor(Constants.Colors.black)
+                        .foregroundColor(Constants.Colors.textPrimary)
                         .padding(.horizontal, 16)
                         .padding(.vertical, 8)
                         .scrollContentBackground(.hidden)
@@ -57,7 +57,7 @@ struct LabeledTextField: View {
             } else {
                 TextField(placeholder, text: $text)
                     .font(Constants.Fonts.body2)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
                     .multilineTextAlignment(.leading)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 8)

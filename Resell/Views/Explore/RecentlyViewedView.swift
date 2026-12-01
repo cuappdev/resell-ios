@@ -20,7 +20,7 @@ struct RecentlyViewedView: View {
         ScrollView(.vertical) {
             ProductsGalleryView(items: viewModel.posts)
         }
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .loadingView(isLoading: viewModel.isLoading && viewModel.posts.isEmpty)
         .emptyState(
             isEmpty: viewModel.posts.isEmpty && !viewModel.isLoading,
@@ -43,7 +43,7 @@ struct RecentlyViewedView: View {
             ToolbarItem(placement: .principal) {
                 Text("Recently Viewed")
                     .font(Constants.Fonts.h2)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
             }
         }
     }

@@ -26,6 +26,6 @@ struct LoginGradient: View {
                 .blur(radius: 115.56)
         }
         .padding(.top, UIScreen.height * 0.75)
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
     }
 }

@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		DA7C0D0E2F00000000000004 /* AppearancePreference.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA7C0D0E2F00000000000003 /* AppearancePreference.swift */; };
+		DA7C0D0E2F00000000000002 /* Color + Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA7C0D0E2F00000000000001 /* Color + Extensions.swift */; };
 		2C02B3952CC031D00020DF90 /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C02B3942CC031D00020DF90 /* ImagePicker.swift */; };
 		2C02B3972CC0336B0020DF90 /* NewListingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C02B3962CC0336B0020DF90 /* NewListingViewModel.swift */; };
 		2C02B3992CC040AE0020DF90 /* PriceInputView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C02B3982CC040AE0020DF90 /* PriceInputView.swift */; };
@@ -212,6 +214,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		DA7C0D0E2F00000000000003 /* AppearancePreference.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearancePreference.swift; sourceTree = "<group>"; };
+		DA7C0D0E2F00000000000001 /* Color + Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color + Extensions.swift"; sourceTree = "<group>"; };
 		2C02B3942CC031D00020DF90 /* ImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
 		2C02B3962CC0336B0020DF90 /* NewListingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewListingViewModel.swift; sourceTree = "<group>"; };
 		2C02B3982CC040AE0020DF90 /* PriceInputView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PriceInputView.swift; sourceTree = "<group>"; };
@@ -515,6 +519,7 @@
 				2CD7CAB82CE937B10056209E /* Listing.swift */,
 				ADE7C1A04F2B9D6E3A58B701 /* EventSpace.swift */,
 				2C41BB842CD8811400EFF69E /* Post.swift */,
+				DA7C0D0E2F00000000000003 /* AppearancePreference.swift */,
 				2C7460882CEEE054004832F5 /* Report.swift */,
 				2CF356162CDDC2110045A173 /* Request.swift */,
 				2CDCEE632CD6D146008DF5E8 /* User.swift */,
@@ -627,6 +632,7 @@
 				2C6410932C9A70B400E4B390 /* String + Extensions.swift */,
 				2C6410972C9DFD8B00E4B390 /* UIApplication + Extensions.swift */,
 				2C9B4D0F2C90F69C0029DF61 /* UIScreen + Extensions.swift */,
+				DA7C0D0E2F00000000000001 /* Color + Extensions.swift */,
 				2C93374B2C92B6A500818C8E /* UIImage + Extensions.swift */,
 				2C4DD9822C98E3110055D0AB /* View + Extensions.swift */,
 			);
@@ -1093,6 +1099,7 @@
 				2CE473952CC2204500BD7E2C /* DraggableSheetView.swift in Sources */,
 				2ECB2F672E74E03700CAACA2 /* (null) in Sources */,
 				2C41BB852CD8811400EFF69E /* Post.swift in Sources */,
+				DA7C0D0E2F00000000000004 /* AppearancePreference.swift in Sources */,
 				2EEAAB222F15F8FD0006FF5C /* AvailabilitySettingsView.swift in Sources */,
 				2C525B812CB1F195007D5B8E /* SendFeedbackViewModel.swift in Sources */,
 				2E87F7002F29AA8B007C228E /* CompletedTransactionView.swift in Sources */,
@@ -1115,6 +1122,7 @@
 				2E8C3D9D2DBEE35D0074BFAB /* SearchBar.swift in Sources */,
 				2C6410982C9DFD8B00E4B390 /* UIApplication + Extensions.swift in Sources */,
 				2C9B4D102C90F69C0029DF61 /* UIScreen + Extensions.swift in Sources */,
+				DA7C0D0E2F00000000000002 /* Color + Extensions.swift in Sources */,
 				2CF356192CDDD4A30045A173 /* HapticFeedbackGenerator.swift in Sources */,
 				2C18FFE82CA1DC9800564577 /* Icon.swift in Sources */,
 				2C16928F2CE43409009D2291 /* Feedback.swift in Sources */,

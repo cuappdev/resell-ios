@@ -25,7 +25,7 @@ struct NewListingImagesView: View {
                 VStack(alignment: .center) {
                     Text("Image Upload")
                         .font(Constants.Fonts.h2)
-                        .foregroundStyle(Constants.Colors.black)
+                        .foregroundStyle(Constants.Colors.textPrimary)
                         .padding(.bottom, 20)
                     Text("Add images of your item to get started with a new listing")
                         .font(Constants.Fonts.body1)
@@ -37,7 +37,7 @@ struct NewListingImagesView: View {
                 VStack(alignment: .leading) {
                     Text("Image Upload")
                         .font(Constants.Fonts.title1)
-                        .foregroundStyle(Constants.Colors.black)
+                        .foregroundStyle(Constants.Colors.textPrimary)
                         .padding(.horizontal, Constants.Spacing.horizontalPadding)
                         .padding(.bottom, 16)
 
@@ -77,13 +77,13 @@ struct NewListingImagesView: View {
                 }
             }
         }
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .navigationBarBackButtonHidden(true)
         .toolbar {
             ToolbarItem(placement: .principal) {
                 Text("New Listing")
                     .font(Constants.Fonts.h3)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
             }
 
             ToolbarItem(placement: .topBarTrailing) {
@@ -98,7 +98,7 @@ struct NewListingImagesView: View {
                     Image(systemName: "xmark")
                         .resizable()
                         .frame(width: 20, height: 20)
-                        .tint(Constants.Colors.black)
+                        .tint(Constants.Colors.textPrimary)
                 }
             }
         }

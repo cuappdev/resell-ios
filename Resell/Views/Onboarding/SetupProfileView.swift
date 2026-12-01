@@ -42,7 +42,7 @@ struct SetupProfileView: View {
             }
         }
         .padding(.horizontal, Constants.Spacing.horizontalPadding)
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .sheet(isPresented: $viewModel.didShowWebView) {
             WebView(url: URL(string: "https://www.cornellappdev.com/license/resell")!)
                 .edgesIgnoringSafeArea(.all)
@@ -54,7 +54,7 @@ struct SetupProfileView: View {
             ToolbarItem(placement: .principal) {
                 Text("Setup your profile")
                     .font(Constants.Fonts.h3)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
             }
         }
         .onAppear {
@@ -68,7 +68,7 @@ struct SetupProfileView: View {
 
     private var profileImageView: some View {
         ZStack(alignment: .bottomTrailing) {
-            Image(uiImage: viewModel.selectedImage ?? .profilePlaceholder)
+            Image(profilePicture: viewModel.selectedImage ?? .profilePlaceholder)
                 .resizable()
                 .frame(width: 132, height: 132)
                 .background(Constants.Colors.stroke)
@@ -113,7 +113,7 @@ struct SetupProfileView: View {
 
             Text("I agree to Resell’s")
                 .font(Constants.Fonts.title4)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
                 .padding(.leading, 16)
 
             Button { viewModel.didShowWebView = true } label: {

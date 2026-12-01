@@ -26,7 +26,7 @@ struct ReportConfirmationView: View {
 
             Text("Thank you for reporting this \(viewModel.reportType)")
                 .font(Constants.Fonts.h2)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
                 .multilineTextAlignment(.center)
                 .frame(width: 300)
                 .padding(.top, 32)
@@ -41,7 +41,7 @@ struct ReportConfirmationView: View {
 
             Text("Block Account?")
                 .font(Constants.Fonts.h3)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
                 .multilineTextAlignment(.center)
 
             Button {
@@ -64,13 +64,13 @@ struct ReportConfirmationView: View {
         }
         .frame(width: UIScreen.width)
         .padding(.horizontal, 55)
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .navigationBarBackButtonHidden(true)
         .toolbar {
             ToolbarItem(placement: .principal) {
                 Text("Report \(viewModel.reportType)")
                     .font(Constants.Fonts.h3)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
             }
 
             ToolbarItem(placement: .topBarTrailing) {
@@ -81,7 +81,7 @@ struct ReportConfirmationView: View {
                     Image(systemName: "xmark")
                         .resizable()
                         .frame(width: 20, height: 20)
-                        .tint(Constants.Colors.black)
+                        .tint(Constants.Colors.textPrimary)
                 }
             }
         }
@@ -89,11 +89,11 @@ struct ReportConfirmationView: View {
             VStack(spacing: 16) {
                 Text("Block User")
                     .font(Constants.Fonts.h3)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
 
                 Text("Are you sure you’d like to block this user?")
                     .font(Constants.Fonts.body2)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
                     .multilineTextAlignment(.center)
 
                 HStack(alignment: .center) {

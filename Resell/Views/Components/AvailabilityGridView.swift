@@ -282,7 +282,7 @@ struct AvailabilityGridView: View {
                     }
                 }
             }
-            .background(Constants.Colors.white)
+            .background(Constants.Colors.background)
             
             // Grid area (non-scrollable)
                     ZStack(alignment: .topLeading) {

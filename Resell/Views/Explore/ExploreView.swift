@@ -67,7 +67,7 @@ struct ExploreView: View {
             searchToolbar
         }
         .toolbar(.hidden, for: .navigationBar)
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .navigationBarBackButtonHidden()
         .onChange(of: isSearchExpanded, perform: handleSearchExpansionChange)
         .onChange(of: searchFocused) { focused in
@@ -108,7 +108,7 @@ struct ExploreView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Just For You")
                 .font(Constants.Fonts.h2)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
                 .padding(.horizontal, Constants.Spacing.horizontalPadding)
 
             if homeViewModel.savedItems.isEmpty && recentlyViewed.posts.isEmpty {
@@ -135,7 +135,7 @@ struct ExploreView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Event Spaces")
                 .font(Constants.Fonts.h2)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
                 .padding(.horizontal, Constants.Spacing.horizontalPadding)
 
             ScrollView(.horizontal, showsIndicators: false) {
@@ -185,7 +185,7 @@ struct ExploreView: View {
             VStack(spacing: 6) {
                 Text("Nothing here yet")
                     .font(Constants.Fonts.title2)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
 
                 Text("Save listings or browse products to fill this section.")
                     .font(Constants.Fonts.subtitle1)

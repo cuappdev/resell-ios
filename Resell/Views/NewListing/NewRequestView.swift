@@ -48,13 +48,13 @@ struct NewRequestView: View {
             .padding(.horizontal, 24)
         }
         .ignoresSafeArea(.keyboard)
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .navigationBarBackButtonHidden(true)
         .toolbar {
             ToolbarItem(placement: .principal) {
                 Text("Request Details")
                     .font(Constants.Fonts.h3)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
             }
 
             ToolbarItem(placement: .topBarTrailing) {
@@ -68,7 +68,7 @@ struct NewRequestView: View {
                     Image(systemName: "xmark")
                         .resizable()
                         .frame(width: 20, height: 20)
-                        .tint(Constants.Colors.black)
+                        .tint(Constants.Colors.textPrimary)
                 }
             }
         }
@@ -100,12 +100,12 @@ struct NewRequestView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Price")
                 .font(Constants.Fonts.title1)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
 
             HStack {
                 Text("$\(viewModel.priceTextMin)")
                     .font(Constants.Fonts.body2)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
                     .frame(width: 100, alignment: .leading)
                     .multilineTextAlignment(.leading)
                     .padding(.horizontal, 16)
@@ -131,7 +131,7 @@ struct NewRequestView: View {
 
                 Text("$\(viewModel.priceTextMax)")
                     .font(Constants.Fonts.body2)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
                     .frame(width: 100, alignment: .leading)
                     .multilineTextAlignment(.leading)
                     .padding(.horizontal, 16)

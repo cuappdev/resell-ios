@@ -70,9 +70,9 @@ struct MainTabView: View {
             swellSelectionLens()
         }
         .onChange(of: router.path) { _ in
-            // Restore tab bar as soon as we leave a conversation — don't wait
-            // for MessagesView.onDisappear, which fires after the pop animation.
-            if isHidden && !isMessagesRouteActive {
+            // Restore tab bar as soon as we leave a tab-bar-less screen — don't wait
+            // for its onDisappear, which fires after the pop animation.
+            if isHidden && !isTabBarlessRouteActive {
                 isHidden = false
             }
         }
@@ -108,14 +108,17 @@ struct MainTabView: View {
     }
 
     private var showsTabBar: Bool {
-        mainViewModel.userDidLogin && !isHidden && !isMessagesRouteActive
+        mainViewModel.userDidLogin && !isHidden && !isTabBarlessRouteActive
     }
 
-    private var isMessagesRouteActive: Bool {
-        if case .messages = router.lastPushedView() {
+    /// Screens with a bottom-pinned action the floating tab bar would cover.
+    private var isTabBarlessRouteActive: Bool {
+        switch router.lastPushedView() {
+        case .messages, .reportDetails, .reportConfirmation:
             return true
+        default:
+            return false
         }
-        return false
     }
 
     private var tabNavigation: some View {
@@ -126,7 +129,7 @@ struct MainTabView: View {
                 NavigationStack(path: router.pathBinding(for: tab)) {
                     tabRoot(for: tab)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .background(Constants.Colors.white)
+                        .background(Constants.Colors.background)
                         // Keep bottom clearance even while a conversation is open
                         // (tab bar hidden). Tying this to showsTabBar removed the
                         // inset on push and often failed to restore it on pop.
@@ -369,7 +372,7 @@ struct MainTabView: View {
     /// The user's avatar (or the placeholder when they have none), ringed in gray
     /// while idle and in the tab bar gradient while Profile is selected.
     private func profileTabImage(isSelected: Bool) -> some View {
-        Image(uiImage: currentUser.profilePic)
+        Image(profilePicture: currentUser.profilePic)
             .resizable()
             .scaledToFill()
             .frame(width: Self.avatarDiameter, height: Self.avatarDiameter)
@@ -525,7 +528,7 @@ private struct TabBarGlassModifier: ViewModifier {
         } else {
             tinted(content)
                 .background(.ultraThinMaterial, in: shape)
-                .overlay(shape.strokeBorder(Constants.Colors.black.opacity(0.06), lineWidth: 1))
+                .overlay(shape.strokeBorder(Constants.Colors.hairline, lineWidth: 1))
         }
     }
 

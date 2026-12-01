@@ -97,7 +97,7 @@ struct HomeView: View {
         .onDisappear {
             viewModel.cleanupMemory()
         }
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .refreshable {
             await refreshFeed()
         }
@@ -116,7 +116,7 @@ struct HomeView: View {
             HStack {
                 Text("Recent Listings")
                     .font(Constants.Fonts.h2)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.leading, Constants.Spacing.horizontalPadding)
 
@@ -199,7 +199,7 @@ struct HomeView: View {
         } label: {
             Image(systemName: "bell")
                 .font(.system(size: 17, weight: .medium))
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
                 .frame(width: 18, height: 18)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }

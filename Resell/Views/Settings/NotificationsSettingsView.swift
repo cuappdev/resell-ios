@@ -44,12 +44,12 @@ struct NotificationsSettingsView: View {
         }
         .padding(.horizontal, Constants.Spacing.horizontalPadding)
         .padding(.top, 40)
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .toolbar {
             ToolbarItem(placement: .principal) {
                 Text("Notification Preferences")
                     .font(Constants.Fonts.h3)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
             }
         }
     }
@@ -60,7 +60,7 @@ struct NotificationsSettingsView: View {
         Toggle(isOn: isOn) {
             Text(name)
                 .font(Constants.Fonts.body1)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
         }
         .tint(Constants.Colors.resellPurple)
     }
