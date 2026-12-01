@@ -43,7 +43,7 @@ struct SellFormRow: View {
         HStack(spacing: SellFormRowLayout.optionalTagSpacing) {
             Text(label)
                 .font(Constants.Fonts.h3)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
 
             if isOptional {
                 Circle()
@@ -61,7 +61,7 @@ struct SellFormRow: View {
         HStack(spacing: SellFormRowLayout.valueSpacing) {
             Text(value ?? placeholder)
                 .font(Constants.Fonts.title1)
-                .foregroundStyle(value == nil ? Constants.Colors.mutedGray : Constants.Colors.black)
+                .foregroundStyle(value == nil ? Constants.Colors.mutedGray : Constants.Colors.textPrimary)
 
             Image("dropdownArrow")
                 .rotationEffect(.degrees(-90))

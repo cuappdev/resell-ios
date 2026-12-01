@@ -64,7 +64,7 @@ struct EditProfileView: View {
             ToolbarItem(placement: .principal) {
                 Text("Edit Profile")
                     .font(Constants.Fonts.h3)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
             }
 
             ToolbarItem(placement: .topBarTrailing) {
@@ -102,7 +102,7 @@ struct EditProfileView: View {
 
     private var profileImageView: some View {
         ZStack(alignment: .bottomTrailing) {
-            Image(uiImage: editedProfilePic)
+            Image(profilePicture: editedProfilePic)
                 .resizable()
                 .scaledToFill()
                 .frame(width: 132, height: 132)
@@ -130,25 +130,25 @@ struct EditProfileView: View {
             HStack {
                 Text("Name")
                     .font(Constants.Fonts.title1)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
 
                 Spacer()
 
                 Text("\(profileManager.givenName) \(GoogleAuthManager.shared.user?.familyName ?? "")")
                     .font(Constants.Fonts.body1)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
             }
 
             HStack {
                 Text("NetID")
                     .font(Constants.Fonts.title1)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
 
                 Spacer()
 
                 Text(GoogleAuthManager.shared.user?.netid ?? "")
                     .font(Constants.Fonts.body1)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
             }
         }
         .padding(.horizontal, Constants.Spacing.horizontalPadding)
@@ -159,12 +159,12 @@ struct EditProfileView: View {
             HStack(spacing: 60) {
                 Text("Username")
                     .font(Constants.Fonts.title1)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
 
                 TextField("", text: $editedUsername)
                     .focused($focusedField, equals: .username)
                     .font(Constants.Fonts.body1)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
                     .multilineTextAlignment(.trailing)
                     .padding(.vertical, 10)
                     .padding(.horizontal, 15)
@@ -175,12 +175,12 @@ struct EditProfileView: View {
             HStack(spacing: 60) {
                 Text("Venmo Link")
                     .font(Constants.Fonts.title1)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
 
                 TextField("", text: $editedVenmo)
                     .focused($focusedField, equals: .venmo)
                     .font(Constants.Fonts.body1)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
                     .multilineTextAlignment(.trailing)
                     .padding(.vertical, 10)
                     .padding(.horizontal, 15)
@@ -191,13 +191,13 @@ struct EditProfileView: View {
             HStack(alignment: .top, spacing: 60) {
                 Text("Bio")
                     .font(Constants.Fonts.title1)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
 
                 TextEditor(text: $editedBio)
                     .id("bioField")
                     .focused($focusedField, equals: .bio)
                     .font(Constants.Fonts.body1)
-                    .foregroundColor(Constants.Colors.black)
+                    .foregroundColor(Constants.Colors.textPrimary)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 8)
                     .scrollContentBackground(.hidden)

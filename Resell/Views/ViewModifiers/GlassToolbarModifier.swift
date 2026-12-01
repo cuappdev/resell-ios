@@ -23,7 +23,7 @@ struct GlassToolbarModifier: ViewModifier {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
         if #available(iOS 26, *) {
             content
-                .background { shape.fill(Constants.Colors.white.opacity(isOpaque ? 0.55 : 0.001)) }
+                .background { shape.fill(Constants.Colors.background.opacity(isOpaque ? 0.55 : 0.001)) }
                 .contentShape(shape)
                 .glassEffect(.regular, in: shape)
         } else {

@@ -12,39 +12,75 @@ struct Constants {
     /// Colors used in Resell's design system
     enum Colors {
 
-        // Colors
-        static let black = Color(red: 0/255, green: 0/255, blue: 0/255)
-        static let errorRed = Color(red: 242/255, green: 0/255, blue: 0/255)
-        static let inactiveGray = Color(red: 190/255, green: 190/255, blue: 190/255)
-        static let lightPurpleWash = Color(red: 247/255, green: 242/255, blue: 255/255)
-        static let mediumGray = Color(red: 103/255, green: 103/255, blue: 103/255)
-        static let mutedGray = Color(red: 112/255, green: 112/255, blue: 112/255)
-        static let purpleWash = Color(red: 250/255, green: 247/255, blue: 255/255)
-        static let resellPurple = Color(red: 158/255, green: 112/255, blue: 246/255)
-        static let tertiaryGray = Color(red: 45/255, green: 45/255, blue: 45/255)
-        static let secondaryGray = Color(red: 77/255, green: 77/255, blue: 77/255)
-        static let shadow = Color(red: 0/255, green: 0/255, blue: 0/255, opacity: 25/100)
-        static let stroke = Color(red: 214/255, green: 214/255, blue: 214/255)
-        static let tint = Color(red: 0/255, green: 0/255, blue: 0/255, opacity: 20/100)
-        static let wash = Color(red: 244/255, green: 244/255, blue: 244/255)
-        static let white = Color(red: 255/255, green: 255/255, blue: 255/255)
-        static let captionTextPurple = Color(red: 94/255, green: 59/255, blue: 201/255)
-        
+        // Fixed colors: identical in light and dark mode. Use these only for content that sits
+        // on a photo, a scrim, or `resellPurple` (e.g. white button labels, black image overlays).
+        static let black = Color(r: 0, g: 0, b: 0)
+        static let white = Color(r: 255, g: 255, b: 255)
+        static let resellPurple = Color(r: 158, g: 112, b: 246)
+        static let errorRed = Color(r: 242, g: 0, b: 0)
+        static let shadow = Color(r: 0, g: 0, b: 0, opacity: 25/100)
+        static let tint = Color(r: 0, g: 0, b: 0, opacity: 20/100)
+
+        // Role colors: adapt to the current color scheme.
+        /// Primary text and icons.
+        static let textPrimary = Color(light: black, dark: white)
+        /// Page background. Uses the system color so it lifts to dark gray inside sheets and
+        /// popovers (the "elevated" level) instead of drawing a black slab on a gray sheet.
+        static let background = Color(uiColor: .systemBackground)
+        /// Raised containers drawn over `background`: sheets, popups, cards, panels.
+        static let surface = Color(light: white, dark: Color(r: 28, g: 28, b: 30))
+        /// A surface's content color when it must contrast with `textPrimary`, e.g. a filled
+        /// black-in-light-mode pill whose label inverts.
+        static let inverseText = Color(light: white, dark: black)
+
+        static let inactiveGray = Color(light: Color(r: 190, g: 190, b: 190), dark: Color(r: 99, g: 99, b: 102))
+        static let lightPurpleWash = Color(light: Color(r: 247, g: 242, b: 255), dark: Color(r: 44, g: 34, b: 66))
+        static let mediumGray = Color(light: Color(r: 103, g: 103, b: 103), dark: Color(r: 152, g: 152, b: 157))
+        static let mutedGray = Color(light: Color(r: 112, g: 112, b: 112), dark: Color(r: 142, g: 142, b: 147))
+        static let purpleWash = Color(light: Color(r: 250, g: 247, b: 255), dark: Color(r: 36, g: 28, b: 54))
+        static let tertiaryGray = Color(light: Color(r: 45, g: 45, b: 45), dark: Color(r: 210, g: 210, b: 215))
+        static let secondaryGray = Color(light: Color(r: 77, g: 77, b: 77), dark: Color(r: 174, g: 174, b: 178))
+        static let stroke = Color(light: Color(r: 214, g: 214, b: 214), dark: Color(r: 58, g: 58, b: 60))
+        static let wash = Color(light: Color(r: 244, g: 244, b: 244), dark: Color(r: 44, g: 44, b: 46))
+        static let captionTextPurple = Color(light: Color(r: 94, g: 59, b: 201), dark: Color(r: 190, g: 160, b: 255))
+
         // filter colors
-        static let filterGray = Color(red: 214/255, green: 214/255, blue: 214/255)
-        static let filterPink = Color(red: 202/255, green: 149/255, blue: 163/255)
-        static let filterGreen = Color(red: 49/255, green: 96/255, blue: 84/255)
-        static let filterLightGreen = Color(red: 164/255, green: 183/255, blue: 171/255)
-        static let filterBlue = Color(red: 115/255, green: 162/255, blue: 171/255)
-        
+        static let filterGray = Color(light: Color(r: 214, g: 214, b: 214), dark: Color(r: 72, g: 72, b: 74))
+        static let filterPink = Color(r: 202, g: 149, b: 163)
+        static let filterGreen = Color(r: 49, g: 96, b: 84)
+        static let filterLightGreen = Color(r: 164, g: 183, b: 171)
+        static let filterBlue = Color(r: 115, g: 162, b: 171)
+
         // Tab bar
-        static let tabBarInactive = Color(red: 158/255, green: 158/255, blue: 163/255)
-        static let tabBarSelection = Color(red: 121/255, green: 86/255, blue: 61/255, opacity: 16/100)
-        static let tabBarShadow = Color(red: 0/255, green: 0/255, blue: 0/255, opacity: 12/100)
+        static let tabBarInactive = Color(r: 158, g: 158, b: 163)
+        static let tabBarSelection = Color(
+            light: Color(r: 121, g: 86, b: 61, opacity: 16/100),
+            dark: Color(r: 255, g: 255, b: 255, opacity: 14/100)
+        )
+        static let tabBarShadow = Color(
+            light: Color(r: 0, g: 0, b: 0, opacity: 12/100),
+            dark: Color(r: 0, g: 0, b: 0, opacity: 50/100)
+        )
         /// Grays the tab bar's glass to Figma's body tone.
-        static let tabBarGlassTint = Color(red: 0/255, green: 0/255, blue: 0/255, opacity: 6/100)
+        static let tabBarGlassTint = Color(
+            light: Color(r: 0, g: 0, b: 0, opacity: 6/100),
+            dark: Color(r: 255, g: 255, b: 255, opacity: 8/100)
+        )
         /// Keeps busy content behind the tab bar from showing through its icons.
-        static let tabBarGlassBacking = Color(red: 255/255, green: 255/255, blue: 255/255, opacity: 70/100)
+        static let tabBarGlassBacking = Color(
+            light: Color(r: 255, g: 255, b: 255, opacity: 70/100),
+            dark: Color(r: 0, g: 0, b: 0, opacity: 60/100)
+        )
+        /// Dims the screen behind a popup.
+        static let scrim = Color(
+            light: Color(r: 0, g: 0, b: 0, opacity: 15/100),
+            dark: Color(r: 0, g: 0, b: 0, opacity: 55/100)
+        )
+        /// Hairline border around floating glass and panels.
+        static let hairline = Color(
+            light: Color(r: 0, g: 0, b: 0, opacity: 6/100),
+            dark: Color(r: 255, g: 255, b: 255, opacity: 12/100)
+        )
 
         /// Stops of the purple → pink → orange gradient used in the Resell bag artwork.
         static let resellGradientPurple = Color(red: 164/255, green: 98/255, blue: 230/255)

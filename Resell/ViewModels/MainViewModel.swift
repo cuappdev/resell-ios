@@ -86,16 +86,14 @@ class MainViewModel: ObservableObject {
     }
 
     func setupNavBar() {
-        let backButtonImage = UIImage(named: "chevron.left")?
-            .resized(to: CGSize(width: 38, height: 24))
-            .withRenderingMode(.alwaysOriginal)
-            .withTintColor(.black)
-            
+        let backButtonImage = UIImage(named: "chevron.left")
+            .map { adaptiveBackIndicator(from: $0.resized(to: CGSize(width: 38, height: 24))) }
+
         let appearance = UINavigationBarAppearance()
         appearance.configureWithOpaqueBackground()
-        appearance.backgroundColor = .white
-        appearance.titleTextAttributes = [.foregroundColor: UIColor.black]
-        appearance.largeTitleTextAttributes = [.foregroundColor: UIColor.black]
+        appearance.backgroundColor = .systemBackground
+        appearance.titleTextAttributes = [.foregroundColor: UIColor.label]
+        appearance.largeTitleTextAttributes = [.foregroundColor: UIColor.label]
         
         appearance.backButtonAppearance.normal.titlePositionAdjustment = UIOffset(horizontal: -100, vertical: 0)
         appearance.backButtonAppearance.normal.titleTextAttributes = [.foregroundColor: UIColor.clear]
@@ -104,6 +102,22 @@ class MainViewModel: ObservableObject {
         UINavigationBar.appearance().standardAppearance = appearance
         UINavigationBar.appearance().compactAppearance = appearance
         UINavigationBar.appearance().scrollEdgeAppearance = appearance
+    }
+
+    /// Pre-tints the back chevron for each interface style. `setBackIndicatorImage` draws
+    /// the image as-is, so a single `.label` tint would freeze at whichever style was
+    /// active when the appearance was built.
+    private func adaptiveBackIndicator(from image: UIImage) -> UIImage {
+        let asset = UIImageAsset()
+        asset.register(
+            image.withTintColor(.black, renderingMode: .alwaysOriginal),
+            with: UITraitCollection(userInterfaceStyle: .light)
+        )
+        asset.register(
+            image.withTintColor(.white, renderingMode: .alwaysOriginal),
+            with: UITraitCollection(userInterfaceStyle: .dark)
+        )
+        return asset.image(with: .current)
     }
 
     @objc func logout() {

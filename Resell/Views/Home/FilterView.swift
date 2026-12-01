@@ -31,7 +31,7 @@ struct FilterView: View {
 
     var body: some View {
         ZStack {
-            Color.white
+            Constants.Colors.background
                 .ignoresSafeArea()
 
             VStack(spacing: 0) {
@@ -63,7 +63,7 @@ struct FilterView: View {
 
             Text("Filters")
                 .font(.custom("Rubik-Medium", size: 22))
-                .foregroundStyle(.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
                 .padding(.vertical, 20)
         }
     }
@@ -214,7 +214,7 @@ struct FilterView: View {
         } label: {
             Text("Reset")
                 .font(.custom("Rubik-Medium", size: 20))
-                .foregroundStyle(.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
         }
     }
 
@@ -227,7 +227,7 @@ struct FilterView: View {
         } label: {
             Text("Apply filters")
                 .font(.custom("Rubik-Medium", size: 20))
-                .foregroundStyle(Color.white)
+                .foregroundStyle(Constants.Colors.white)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 8)
                 .background(!filtersVM.hasUnappliedChanges ? Constants.Colors.resellPurple.opacity(0.4) : Constants.Colors.resellPurple)
@@ -239,14 +239,14 @@ struct FilterView: View {
     private func sectionTitle(_ title: String) -> some View {
         Text(title)
             .font(.custom("Rubik-Medium", size: 20))
-            .foregroundStyle(.black)
+            .foregroundStyle(Constants.Colors.textPrimary)
     }
 
     private func filterChip(_ title: String, isSelected: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(title)
                 .font(Constants.Fonts.title3)
-                .foregroundStyle(isSelected ? Constants.Colors.resellPurple : Constants.Colors.black)
+                .foregroundStyle(isSelected ? Constants.Colors.resellPurple : Constants.Colors.textPrimary)
                 .animation(.spring(response: 0.3, dampingFraction: 0.6), value: isSelected)
         }
         .padding(.horizontal, 14)
@@ -256,7 +256,7 @@ struct FilterView: View {
                 .stroke(isSelected ? Constants.Colors.resellPurple : Constants.Colors.filterGray, lineWidth: 1)
                 .background(
                     RoundedRectangle(cornerRadius: 20)
-                        .fill(isSelected ? Constants.Colors.purpleWash : Color.white)
+                        .fill(isSelected ? Constants.Colors.purpleWash : Constants.Colors.background)
                 )
         )
     }

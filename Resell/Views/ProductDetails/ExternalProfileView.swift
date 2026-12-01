@@ -35,7 +35,7 @@ struct ExternalProfileView: View {
                             .padding(.horizontal, Constants.Spacing.horizontalPadding)
                             .padding(.bottom, 16)
                     }
-                    .background(Constants.Colors.white)
+                    .background(Constants.Colors.background)
 
                     // Tab bar pins to the top once the header scrolls off
                     Section {
@@ -49,7 +49,7 @@ struct ExternalProfileView: View {
                         }
                     } header: {
                         profileTabBar
-                            .background(Constants.Colors.white)
+                            .background(Constants.Colors.background)
                     }
                 }
             }
@@ -65,7 +65,7 @@ struct ExternalProfileView: View {
                     if !isProfileIdentityVisible {
                         Text("@\(viewModel.externalUser?.username ?? "")")
                             .font(Constants.Fonts.h3)
-                            .foregroundStyle(Constants.Colors.black)
+                            .foregroundStyle(Constants.Colors.textPrimary)
                             .transition(.opacity)
                     }
                 }
@@ -134,7 +134,7 @@ struct ExternalProfileView: View {
                 VStack(alignment: .leading, spacing: 10.5) {
                     Text(viewModel.externalUser?.givenName ?? "")
                         .font(Constants.Fonts.h2)
-                        .foregroundStyle(.black)
+                        .foregroundStyle(Constants.Colors.textPrimary)
                     
                     HStack(spacing: 16) {
                         HStack {
@@ -175,7 +175,7 @@ struct ExternalProfileView: View {
             // render identically regardless of which tab is selected.
             Text(viewModel.displayBio)
                 .font(Constants.Fonts.body2)
-                .foregroundStyle(.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
             
             // metrics bar
@@ -234,24 +234,24 @@ struct ExternalProfileView: View {
                 if viewModel.isFollowLoading {
                     ProgressView()
                         .controlSize(.mini)
-                        .tint(viewModel.isFollowing ? Constants.Colors.white : Constants.Colors.resellPurple)
+                        .tint(viewModel.isFollowing ? Constants.Colors.inverseText : Constants.Colors.resellPurple)
                 } else {
                     Text(viewModel.isFollowing ? "Unfollow" : "Follow")
                         .font(Constants.Fonts.subtitle2)
                 }
             }
-            .foregroundStyle(viewModel.isFollowing ? Constants.Colors.white : Constants.Colors.resellPurple)
+            .foregroundStyle(viewModel.isFollowing ? Constants.Colors.inverseText : Constants.Colors.resellPurple)
             .frame(width: 144, height: 30)
             .background(
                 viewModel.isFollowing
-                    ? Constants.Colors.tertiaryGray
+                    ? Constants.Colors.textPrimary
                     : Constants.Colors.resellPurple.opacity(0.24)
             )
             .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
                     .stroke(
-                        viewModel.isFollowing ? Constants.Colors.black : Constants.Colors.resellPurple,
+                        viewModel.isFollowing ? Constants.Colors.textPrimary : Constants.Colors.resellPurple,
                         lineWidth: 1
                     )
             }
@@ -265,7 +265,7 @@ struct ExternalProfileView: View {
             Text("\(value)")
                 .font(Constants.Fonts.body2)
                 .fontWeight(.medium)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
 
             Text(label)
                 .font(Constants.Fonts.body2)
@@ -307,7 +307,7 @@ struct ExternalProfileView: View {
         .overlay(alignment: .bottom) {
             GeometryReader { geo in
                 Rectangle()
-                    .fill(Constants.Colors.black)
+                    .fill(Constants.Colors.textPrimary)
                     .frame(width: geo.size.width / 2, height: 2)
                     .offset(x: listingViewIsPresented ? 0 : geo.size.width / 2)
                     .animation(.easeInOut(duration: 0.2), value: listingViewIsPresented)
@@ -343,7 +343,7 @@ struct ExternalProfileView: View {
             }
             .foregroundStyle(
                 listingViewIsPresented == showsListings
-                    ? Constants.Colors.black
+                    ? Constants.Colors.textPrimary
                     : Constants.Colors.inactiveGray
             )
         }
@@ -365,11 +365,11 @@ struct ExternalProfileView: View {
         VStack(spacing: 24) {
             Text("Block User")
                 .font(Constants.Fonts.h3)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
 
             Text("Are you sure you’d like to \(viewModel.sellerIsBlocked ? "un" : "")block this user?")
                 .font(Constants.Fonts.body2)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
                 .multilineTextAlignment(.center)
                 .frame(width: 275)
 
@@ -428,7 +428,7 @@ struct ExternalProfileView: View {
             
             Text("Unfollow @\(viewModel.externalUser?.username ?? "user")")
                 .font(Constants.Fonts.h3)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
             
             VStack(spacing: 16) {
                 Button {
@@ -468,7 +468,7 @@ struct ExternalProfileView: View {
                         
                         Text("No, Keep Following")
                             .font(Constants.Fonts.title1)
-                            .foregroundColor(Constants.Colors.black)
+                            .foregroundColor(Constants.Colors.textPrimary)
                     }
                 }
             }
@@ -476,7 +476,7 @@ struct ExternalProfileView: View {
             
         }
         .frame(maxWidth: .infinity)
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
     }
 
 }

@@ -148,24 +148,24 @@ struct AvailabilitySettingsView: View {
             }
         }
         .scrollDisabled(true)
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .overlay {
             if isLoading {
                 ProgressView()
                     .scaleEffect(1.5)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(Color.white.opacity(0.7))
+                    .background(Constants.Colors.background.opacity(0.7))
             }
         }
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)
-        .toolbarBackground(Constants.Colors.white, for: .navigationBar)
+        .toolbarBackground(Constants.Colors.background, for: .navigationBar)
         .toolbarBackground(.visible, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .principal) {
                 Text("Availability Settings")
                     .font(Constants.Fonts.h3)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
             }
             ToolbarItem(placement: .navigationBarLeading) {
                 BackButton()

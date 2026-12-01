@@ -42,7 +42,7 @@ struct ProfileImageCropView: View {
                     Spacer()
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(Constants.Colors.white)
+                .background(Constants.Colors.background)
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
                         Button("Cancel", action: onCancel)
@@ -90,7 +90,7 @@ struct ProfileImageCropView: View {
                 )
                 Image(systemName: "plus.magnifyingglass")
             }
-            .foregroundStyle(Constants.Colors.black)
+            .foregroundStyle(Constants.Colors.textPrimary)
 
             Text("Pinch to zoom and drag to reposition")
                 .font(Constants.Fonts.subtitle1)

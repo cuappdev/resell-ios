@@ -3,6 +3,16 @@
     {
       "filename" : "Icons List Filter.svg",
       "idiom" : "universal"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "Icons List Filter-dark.svg",
+      "idiom" : "universal"
     }
   ],
   "info" : {

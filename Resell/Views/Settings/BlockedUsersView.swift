@@ -36,7 +36,7 @@ struct BlockedUsersView: View {
             }
         }
         .frame(width: UIScreen.width)
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .navigationBarBackButtonHidden(true)
         .toolbar {
             ToolbarItem(placement: .navigationBarLeading) {
@@ -46,7 +46,7 @@ struct BlockedUsersView: View {
             ToolbarItem(placement: .principal) {
                 Text("Blocked Users")
                     .font(Constants.Fonts.h3)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
             }
         }
         
@@ -76,7 +76,7 @@ struct BlockedUsersView: View {
 
             Text("\(user.givenName) \(user.familyName)")
                 .font(Constants.Fonts.body1)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
 
             Spacer()
 
@@ -104,13 +104,13 @@ struct BlockedUsersView: View {
         VStack(spacing: 24) {
             Text("Unblock \(selectedUser?.givenName ?? "")?")
                 .font(Constants.Fonts.h3)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
                 .frame(maxWidth: 200)
                 .lineLimit(1)
 
             Text("They will be able to message you and view your posts.")
                 .font(Constants.Fonts.body2)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
                 .multilineTextAlignment(.center)
                 .frame(width: 250)
 

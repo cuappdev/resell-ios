@@ -70,7 +70,7 @@ struct SellView: View {
             }
         }
         .scrollDismissesKeyboard(.interactively)
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .toolbar(.hidden, for: .navigationBar)
         .photosPicker(
             isPresented: $viewModel.isShowingPhotosPicker,
@@ -109,7 +109,7 @@ struct SellView: View {
         VStack(alignment: .leading, spacing: 4) {
             Text("Sell")
                 .font(Constants.Fonts.h1)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
 
             Text("Give the people what they want")
                 .font(Constants.Fonts.h3)
@@ -212,7 +212,7 @@ struct SellView: View {
 
             TextField("", text: $viewModel.title)
                 .font(Constants.Fonts.title2)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
                 .overlay(alignment: .leading) {
                     if viewModel.title.isEmpty {
                         placeholder("What are you selling?", font: Constants.Fonts.title2)
@@ -233,11 +233,11 @@ struct SellView: View {
             HStack {
                 Text("$")
                     .font(Constants.Fonts.title2)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
 
                 TextField("", text: $viewModel.price)
                     .font(Constants.Fonts.title1)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
                     .multilineTextAlignment(.trailing)
                     .keyboardType(.decimalPad)
                     .overlay(alignment: .trailing) {
@@ -261,7 +261,7 @@ struct SellView: View {
             ZStack(alignment: .topLeading) {
                 TextEditor(text: $viewModel.description)
                     .font(Constants.Fonts.title2)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
                     .scrollContentBackground(.hidden)
                     .padding(.horizontal, SellLayout.descriptionHorizontalPadding - SellLayout.textEditorInset.width)
                     .padding(.vertical, SellLayout.descriptionVerticalPadding - SellLayout.textEditorInset.height)
@@ -316,7 +316,7 @@ struct SellView: View {
     private func fieldLabel(_ text: String) -> some View {
         Text(text)
             .font(Constants.Fonts.h3)
-            .foregroundStyle(Constants.Colors.black)
+            .foregroundStyle(Constants.Colors.textPrimary)
     }
 
     private func placeholder(_ text: String, font: Font) -> some View {

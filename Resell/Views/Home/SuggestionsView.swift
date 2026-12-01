@@ -25,7 +25,7 @@ struct SuggestionsView: View {
             VStack {
                 Text("Suggested For You")
                     .font(.custom("Rubik-Medium", size: 22))
-                    .foregroundStyle(.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
                     .padding(.horizontal, 24)
                     .padding(.top, 12)
                 
@@ -62,7 +62,7 @@ struct SuggestionsView: View {
                 loadSuggestions()
             }
         }
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
     }
       
     private func loadSuggestions() {

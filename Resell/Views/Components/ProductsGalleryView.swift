@@ -169,7 +169,7 @@ struct ProductGalleryCell: View {
                 }
             }
             .padding(8)
-            .background(Constants.Colors.white)
+            .background(Constants.Colors.background)
         }
         .frame(width: cellWidth)
         .contentShape(.rect(cornerRadius: 8))
@@ -233,7 +233,7 @@ struct ProductGalleryCell: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(post.title)
                     .font(Constants.Fonts.title3)
-                    .foregroundStyle(isSold ? Constants.Colors.secondaryGray : Constants.Colors.black)
+                    .foregroundStyle(isSold ? Constants.Colors.secondaryGray : Constants.Colors.textPrimary)
                     .lineLimit(1)
 
                 Text(detailsLabel)
@@ -249,7 +249,7 @@ struct ProductGalleryCell: View {
     private var priceLabel: some View {
         Text(post.formattedPrice)
             .font(Constants.Fonts.title3)
-            .foregroundStyle(isSold ? Constants.Colors.secondaryGray : Constants.Colors.black)
+            .foregroundStyle(isSold ? Constants.Colors.secondaryGray : Constants.Colors.textPrimary)
             .lineLimit(1)
     }
 
@@ -265,7 +265,7 @@ struct ProductGalleryCell: View {
         } label: {
             Image(systemName: isSaved ? "bookmark.fill" : "bookmark")
                 .font(.system(size: 13, weight: .medium))
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
                 .frame(width: 14, height: 14)
         }
         .buttonStyle(.plain)

@@ -69,10 +69,10 @@ struct MessagesView: View {
                 optionsMenuOverlay
             }
         }
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)
-        .toolbarBackground(Constants.Colors.white, for: .automatic)
+        .toolbarBackground(Constants.Colors.background, for: .automatic)
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
                 BackButton(style: .systemChevronResizable(width: 12, height: 20))
@@ -176,7 +176,7 @@ struct MessagesView: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: 24, height: 24)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
                 .overlay(alignment: .topTrailing) {
                     if hasActiveConfirmedMeeting {
                         Circle()
@@ -201,7 +201,7 @@ struct MessagesView: View {
             VStack(alignment: .center, spacing: 0) {
                 Text("\(otherUser.givenName) \(otherUser.familyName)")
                     .font(Constants.Fonts.title1)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
                     .lineLimit(1)
                     .truncationMode(.tail)
 
@@ -223,7 +223,7 @@ struct MessagesView: View {
             Image(systemName: "ellipsis")
                 .resizable()
                 .frame(width: 24, height: 6)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
         }
     }
     
@@ -239,7 +239,7 @@ struct MessagesView: View {
                         Color.clear.frame(height: 1).id("BOTTOM")
                     }
                 }
-                .background(Constants.Colors.white)
+                .background(Constants.Colors.background)
                 .onChange(of: viewModel.messageClusters) { _ in
                     scheduleTransactionCacheRefresh()
                     withAnimation {
@@ -745,7 +745,7 @@ struct FilterOptionsView: View {
         } label: {
             Text(title)
                 .font(Constants.Fonts.title3)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
                 .lineLimit(1)
         }
         .padding(12)
@@ -779,18 +779,18 @@ struct NegotiationSheetView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text(chatInfo?.listing.title ?? "")
                         .font(Constants.Fonts.h2)
-                        .foregroundStyle(Constants.Colors.black)
+                        .foregroundStyle(Constants.Colors.textPrimary)
 
                     Text(chatInfo?.listing.formattedPrice ?? "$0")
                         .font(Constants.Fonts.body1)
-                        .foregroundStyle(Constants.Colors.black)
+                        .foregroundStyle(Constants.Colors.textPrimary)
                 }
 
                 Spacer()
             }
             .padding(16)
             .frame(width: UIScreen.width - 40, height: 125)
-            .background(Constants.Colors.white)
+            .background(Constants.Colors.background)
             .clipShape(.rect(cornerRadius: 18))
 
             PriceInputView(
@@ -799,7 +799,7 @@ struct NegotiationSheetView: View {
                 titleText: "What price do you want to propose?"
             )
             .padding(.bottom, 24)
-            .background(Constants.Colors.white)
+            .background(Constants.Colors.background)
             .clipShape(.rect(cornerRadii: .init(topLeading: 25, topTrailing: 25)))
             .overlay(alignment: .top) {
                 Rectangle()
@@ -980,7 +980,7 @@ struct MessagesAvailabilitySheet: View {
         }
         .scrollDisabled(true)
         .clipped()
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .onAppear {
             updateVisibleDates(from: gridStartDate, page: 0)
             Task {
@@ -1239,7 +1239,7 @@ struct MessageBubbleView: View {
             VStack(alignment: message.mine ? .trailing : .leading, spacing: 8) {
                 Text(message.text)
                     .font(Constants.Fonts.body2)
-                    .foregroundStyle(message.mine ? Constants.Colors.white : Constants.Colors.black)
+                    .foregroundStyle(message.mine ? Constants.Colors.white : Constants.Colors.textPrimary)
 
                 Text(message.timestamp.formatted(date: .omitted, time: .shortened))
                     .font(.caption2)
@@ -1247,7 +1247,7 @@ struct MessageBubbleView: View {
             }
             .padding(12)
             .background(message.mine ? (message.sent ? Constants.Colors.resellPurple : Constants.Colors.resellPurple.opacity(0.5)) : Constants.Colors.wash)
-            .foregroundColor(message.mine ? Constants.Colors.white : Constants.Colors.black)
+            .foregroundColor(message.mine ? Constants.Colors.white : Constants.Colors.textPrimary)
             .cornerRadius(10)
         }
     }
@@ -1315,11 +1315,11 @@ struct MessageBubbleView: View {
                 HStack(spacing: 8) {
                     Image(systemName: "calendar")
                         .font(.system(size: 18))
-                        .foregroundColor(Constants.Colors.black)
+                        .foregroundColor(Constants.Colors.textPrimary)
                     
                     Text(proposalTitle(for: message))
                         .font(Constants.Fonts.body1)
-                        .foregroundColor(Constants.Colors.black)
+                        .foregroundColor(Constants.Colors.textPrimary)
                         .multilineTextAlignment(.center)
                 }
                 
@@ -1587,7 +1587,7 @@ struct TextInputView: View {
 
                 TextEditor(text: $draftMessageText)
                     .font(Constants.Fonts.body2)
-                    .foregroundColor(Constants.Colors.black)
+                    .foregroundColor(Constants.Colors.textPrimary)
                     .padding(12)
                     .scrollContentBackground(.hidden)
                     .background(Constants.Colors.wash)

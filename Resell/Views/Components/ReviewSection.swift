@@ -52,11 +52,11 @@ struct UserReviewCard: View {
                 HStack(spacing: 4) {
                 Text(review.buyer.givenName)
                         .font(Constants.Fonts.title3)
-                        .foregroundColor(Constants.Colors.black)
+                        .foregroundColor(Constants.Colors.textPrimary)
                     
                 Text("•")
                     .font(Constants.Fonts.body2)
-                    .foregroundColor(Constants.Colors.black)
+                    .foregroundColor(Constants.Colors.textPrimary)
                 
                 if let dateString = review.date, let date = parseDate(dateString) {
                     Text(formatDate(date))
@@ -79,7 +79,7 @@ struct UserReviewCard: View {
             if let comments = review.comments, !comments.isEmpty {
                 Text(comments)
                     .font(Constants.Fonts.body2)
-                    .foregroundColor(Constants.Colors.black)
+                    .foregroundColor(Constants.Colors.textPrimary)
                     .lineLimit(3)
             }
         }
@@ -87,7 +87,7 @@ struct UserReviewCard: View {
         .frame(width: 366, alignment: .leading)
         .background(
             RoundedRectangle(cornerRadius: 16)
-                .fill(Color.white)
+                .fill(Constants.Colors.surface)
         )
         .overlay(
             RoundedRectangle(cornerRadius: 16)

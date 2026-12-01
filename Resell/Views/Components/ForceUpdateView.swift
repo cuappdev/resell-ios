@@ -26,7 +26,7 @@ struct ForceUpdateView: View {
             VStack(spacing: 10) {
                 Text("Update Required")
                     .font(Constants.Fonts.h2)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
 
                 Text("To keep using Resell, please update to the latest version.")
                     .font(Constants.Fonts.body2)
@@ -80,7 +80,7 @@ struct ForceUpdateView: View {
             Spacer()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
     }
 }
 

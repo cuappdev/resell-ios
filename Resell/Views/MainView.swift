@@ -21,6 +21,7 @@ struct MainView: View {
     @StateObject private var reportViewModel = ReportViewModel()
     @StateObject private var searchViewModel = SearchViewModel()
     @StateObject private var appVersionService = AppVersionService()
+    @AppStorage(AppearancePreference.storageKey) private var appearance: AppearancePreference = .system
 
     // MARK: - UI
 
@@ -33,9 +34,13 @@ struct MainView: View {
             .environmentObject(newListingViewModel)
             .environmentObject(onboardingViewModel)
             .environmentObject(reportViewModel)
-            .background(Constants.Colors.white)
-            .preferredColorScheme(.light)
+            .background(Constants.Colors.background)
+            .onChange(of: appearance) { newValue in
+                UIApplication.shared.applyInterfaceStyle(newValue.interfaceStyle)
+            }
             .onAppear {
+                // Before the first frame, so a Dark choice on a Light device doesn't flash.
+                UIApplication.shared.applyInterfaceStyle(appearance.interfaceStyle)
                 let signInConfig = GIDConfiguration.init(clientID: Keys.googleClientID)
                 GIDSignIn.sharedInstance.configuration = signInConfig
                 // Wire the singleton to the *real* `MainViewModel` instance
@@ -92,7 +97,7 @@ struct MainView: View {
                     }
                 }
             } catch {
-                print("Failed to load post from deep link: \(error.localizedDescription)")
+                NetworkManager.shared.logger.error("Failed to load post from deep link: \(error.localizedDescription)")
             }
         }
     }

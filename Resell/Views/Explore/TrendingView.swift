@@ -22,7 +22,7 @@ struct TrendingView: View {
         ScrollView(.vertical) {
             ProductsGalleryView(items: viewModel.trendingDetailPosts)
         }
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .loadingView(isLoading: viewModel.isLoadingTrendingDetails)
         .emptyState(
             isEmpty: viewModel.trendingDetailPosts.isEmpty
@@ -49,7 +49,7 @@ struct TrendingView: View {
             ToolbarItem(placement: .principal) {
                 Text("Trending in \(category.title)")
                     .font(Constants.Fonts.h2)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
             }
         }
     }

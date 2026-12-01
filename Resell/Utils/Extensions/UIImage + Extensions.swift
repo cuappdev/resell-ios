@@ -192,3 +192,18 @@ extension UIImage {
 }
 
 
+
+extension Image {
+
+    /// Shows a profile picture, drawing `UIImage.profilePlaceholder` from the asset catalog
+    /// so it follows light/dark. A `UIImage` resolves its appearance once, when it is loaded,
+    /// so wrapping the cached placeholder in `Image(uiImage:)` would keep whichever variant
+    /// was current at launch.
+    init(profilePicture: UIImage) {
+        if profilePicture == .profilePlaceholder {
+            self.init("emptyProfile")
+        } else {
+            self.init(uiImage: profilePicture)
+        }
+    }
+}

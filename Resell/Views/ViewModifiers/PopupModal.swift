@@ -35,7 +35,7 @@ struct PopupModal<T: View>: ViewModifier {
     @ViewBuilder private func modalContent() -> some View {
         GeometryReader { geometry in
             if isPresented {
-                Constants.Colors.black.opacity(0.15)
+                Constants.Colors.scrim
                     .edgesIgnoringSafeArea(.all)
                     .onTapGesture {
                         withAnimation { isPresented = false }
@@ -55,7 +55,7 @@ struct PopupModal<T: View>: ViewModifier {
                             .padding(.trailing, 24)
                     }
                 }
-                .background(Constants.Colors.white)
+                .background(Constants.Colors.surface)
                 .clipShape(.rect(cornerRadius: 20))
                 .shadow(radius: 20)
                 .position(x: geometry.size.width / 2, y: geometry.size.height / 2)

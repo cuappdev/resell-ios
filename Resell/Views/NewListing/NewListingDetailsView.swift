@@ -44,7 +44,7 @@ struct NewListingDetailsView: View {
             .padding(.bottom, 24)
         }
         .scrollDismissesKeyboard(.interactively)
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: 0) {
                 PurpleButton(isLoading: viewModel.isLoading, isActive: viewModel.checkInputIsValid(), text: "Continue") {
@@ -59,7 +59,7 @@ struct NewListingDetailsView: View {
             .padding(.top, 12)
             .padding(.bottom, 8)
             .frame(maxWidth: .infinity)
-            .background(Constants.Colors.white)
+            .background(Constants.Colors.background)
         }
         .endEditingOnTap()
         .navigationBarBackButtonHidden(true)
@@ -71,7 +71,7 @@ struct NewListingDetailsView: View {
             ToolbarItem(placement: .principal) {
                 Text("New Listing")
                     .font(Constants.Fonts.h3)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
             }
 
             ToolbarItem(placement: .topBarTrailing) {
@@ -81,7 +81,7 @@ struct NewListingDetailsView: View {
                 } label: {
                     Image(systemName: "xmark")
                         .font(.system(size: 17, weight: .medium))
-                        .foregroundStyle(Constants.Colors.black)
+                        .foregroundStyle(Constants.Colors.textPrimary)
                 }
             }
         }
@@ -103,11 +103,11 @@ struct NewListingDetailsView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Price")
                     .font(Constants.Fonts.title1)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
 
                 Text("$\(viewModel.priceText)")
                     .font(Constants.Fonts.body2)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
                     .frame(width: 80, alignment: .leading)
                     .multilineTextAlignment(.leading)
                     .padding(.horizontal, 16)
@@ -128,7 +128,7 @@ struct NewListingDetailsView: View {
             VStack {
                 Text("Select Categories")
                     .font(Constants.Fonts.title1)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
                 
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack {
@@ -148,7 +148,7 @@ struct NewListingDetailsView: View {
             VStack {
                 Text("Select Conditions")
                     .font(Constants.Fonts.title1)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
                 
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack {

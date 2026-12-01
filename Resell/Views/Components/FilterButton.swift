@@ -24,7 +24,7 @@ struct FilterButton: View {
             HStack(spacing: 8) {
                 Text(filter.title)
                     .font(Constants.Fonts.title3)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
                 if unreadChats > 0 {
                     Text("\(unreadChats)")
                         .font(.custom("Roboto-Medium", size: 12))

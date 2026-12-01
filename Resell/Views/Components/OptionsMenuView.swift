@@ -97,7 +97,7 @@ struct OptionsMenuView: View {
                     if index != options.count - 1 {
                         Divider()
                             .frame(height: 0.5)
-                            .background(Constants.Colors.black.opacity(0.36))
+                            .background(Constants.Colors.stroke)
                     }
                 }
             }
@@ -124,14 +124,14 @@ struct OptionsMenuView: View {
         HStack(alignment: .center) {
             Text(name)
                 .font(.system(size: 17))
-                .foregroundStyle(isRed ? Constants.Colors.errorRed : Constants.Colors.black)
+                .foregroundStyle(isRed ? Constants.Colors.errorRed : Constants.Colors.textPrimary)
 
             Spacer()
 
             Image(icon)
                 .resizable()
                 .frame(width: 20, height: 20)
-                .foregroundStyle(isRed ? Constants.Colors.errorRed : Constants.Colors.black)
+                .foregroundStyle(isRed ? Constants.Colors.errorRed : Constants.Colors.textPrimary)
         }
         .frame(height: 44)
         .padding(.horizontal, 16)

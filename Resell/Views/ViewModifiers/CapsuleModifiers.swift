@@ -15,7 +15,7 @@ extension View {
         modifier(PurpleCapsule(font: font))
     }
 
-    /// Puts the view on a white capsule outlined in `border`.
+    /// Puts the view on a page-background capsule outlined in `border`.
     func outlinedCapsule(_ border: some ShapeStyle, lineWidth: CGFloat) -> some View {
         modifier(OutlinedCapsule(border: border, lineWidth: lineWidth))
     }
@@ -63,7 +63,7 @@ struct OutlinedCapsule<Border: ShapeStyle>: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .background(Constants.Colors.white, in: Capsule())
+            .background(Constants.Colors.background, in: Capsule())
             .overlay {
                 Capsule()
                     .strokeBorder(border, lineWidth: lineWidth)

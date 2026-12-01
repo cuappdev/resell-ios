@@ -22,7 +22,7 @@ struct SendFeedbackView: View {
         VStack(alignment: .leading, spacing: 0) {
             Text("Thanks for using Resell! We appreciate any feedback to improve your experience.")
                 .font(Constants.Fonts.body1)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
                 .multilineTextAlignment(.center)
                 .frame(height: 50)
 
@@ -39,7 +39,7 @@ struct SendFeedbackView: View {
         }
         .padding(.horizontal, Constants.Spacing.horizontalPadding)
         .padding(.top, 40)
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .navigationBarBackButtonHidden(true)
         .toolbar {
             ToolbarItem(placement: .navigationBarLeading) {
@@ -48,7 +48,7 @@ struct SendFeedbackView: View {
             ToolbarItem(placement: .principal) {
                 Text("Send Feedback")
                     .font(Constants.Fonts.h3)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
             }
 
             ToolbarItem(placement: .topBarTrailing) {
@@ -129,11 +129,11 @@ struct SendFeedbackView: View {
         VStack(spacing: 24) {
             Text("Delete Image")
                 .font(Constants.Fonts.h3)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
 
             Text("Are you sure you’d like to delete this image?")
                 .font(Constants.Fonts.body2)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
                 .multilineTextAlignment(.center)
                 .frame(width: 275)
 

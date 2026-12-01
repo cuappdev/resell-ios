@@ -40,7 +40,7 @@ struct UserCredibilityView: View {
                 Image(systemName: "ellipsis")
                     .resizable()
                     .frame(width: 24, height: 6)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
                     .padding(.trailing, 16)
             }
             Divider()
@@ -58,7 +58,7 @@ struct UserCredibilityView: View {
                         .clipShape(Circle())
                     
                     Circle()
-                        .stroke(Color.white, lineWidth: 3)
+                        .stroke(Constants.Colors.background, lineWidth: 3)
                         .background(Circle().fill(.gray))
                         .frame(width: 21, height: 21)
                         .offset(x:22, y:22)

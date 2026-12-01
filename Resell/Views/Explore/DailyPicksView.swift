@@ -20,7 +20,7 @@ struct DailyPicksView: View {
         ScrollView(.vertical) {
             ProductsGalleryView(items: viewModel.dailyPicks)
         }
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .loadingView(isLoading: viewModel.isLoadingDailyPicks)
         .emptyState(
             isEmpty: viewModel.dailyPicks.isEmpty && !viewModel.isLoadingDailyPicks,
@@ -43,7 +43,7 @@ struct DailyPicksView: View {
             ToolbarItem(placement: .principal) {
                 Text("Daily Picks")
                     .font(Constants.Fonts.h2)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
             }
         }
     }

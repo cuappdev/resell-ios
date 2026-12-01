@@ -33,6 +33,8 @@ struct SettingsView: View {
                     settingsRow(title: "Account Settings", icon: "user") {
                         router.push(.settings(true))
                     }
+                case .appearance:
+                    appearanceRow
                 case .editProfile:
                     settingsRow(title: "Edit Profile", icon: "edit") {
                         router.push(.editProfile)
@@ -62,7 +64,7 @@ struct SettingsView: View {
 
             Spacer()
         }
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .navigationTitle(isAccountSettings ? "Account Settings" : "Settings")
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)
@@ -89,32 +91,68 @@ struct SettingsView: View {
             HStack(alignment: .top, spacing: 0) {
                 if !isRed {
                     Icon(image: icon)
-                        .foregroundStyle(Constants.Colors.black)
+                        .foregroundStyle(Constants.Colors.textPrimary)
                         .padding(.trailing, 24)
                 }
 
                 Text(title)
                     .font(Constants.Fonts.body1)
-                    .foregroundStyle(isRed ? Constants.Colors.errorRed : Constants.Colors.black)
+                    .foregroundStyle(isRed ? Constants.Colors.errorRed : Constants.Colors.textPrimary)
 
                 Spacer()
 
                 if !isRed {
                     Image(systemName: "chevron.right")
-                        .foregroundColor(Constants.Colors.black)
+                        .foregroundColor(Constants.Colors.textPrimary)
                 }
             }
             .padding(.horizontal, Constants.Spacing.horizontalPadding)
             .padding(.vertical, 18.5)
-            .background(Color.white)
+            .background(Constants.Colors.background)
         })
+    }
+
+    private var appearanceRow: some View {
+        HStack(spacing: 0) {
+            Image(systemName: "circle.lefthalf.filled")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 22, height: 22)
+                .frame(width: 24, height: 24)
+                .padding(.trailing, 24)
+
+            Text("Appearance")
+                .font(Constants.Fonts.body1)
+
+            Spacer()
+
+            Menu {
+                Picker("Appearance", selection: $viewModel.appearance) {
+                    ForEach(AppearancePreference.allCases) { preference in
+                        Text(preference.title).tag(preference)
+                    }
+                }
+            } label: {
+                HStack(spacing: 4) {
+                    Text(viewModel.appearance.title)
+                        .font(Constants.Fonts.body2)
+                    Image(systemName: "chevron.up.chevron.down")
+                        .font(.footnote)
+                }
+                .foregroundStyle(Constants.Colors.secondaryGray)
+            }
+        }
+        .foregroundStyle(Constants.Colors.textPrimary)
+        .padding(.horizontal, Constants.Spacing.horizontalPadding)
+        .padding(.vertical, 18.5)
+        .background(Constants.Colors.background)
     }
 
     private var logoutView: some View {
         VStack(spacing: 24) {
             Text("Log out of Resell?")
                 .font(Constants.Fonts.h3)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
                 .multilineTextAlignment(.center)
                 .frame(width: 190)
                 .padding(.top, 48)
@@ -132,31 +170,31 @@ struct SettingsView: View {
             } label: {
                 Text("Cancel")
                     .font(Constants.Fonts.title1)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
             }
         }
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .presentationDetents([.height(200)])
         .presentationDragIndicator(.visible)
         .presentationCornerRadius(25)
-        .presentationBackground(Constants.Colors.white)
+        .presentationBackground(Constants.Colors.surface)
     }
 
     private var popupModalContent: some View {
         VStack(spacing: 16) {
             Text("Delete Account")
                 .font(Constants.Fonts.h3)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
 
             Text("Once deleted, your account cannot be recovered. Enter your username to proceed with deletion.")
                 .font(Constants.Fonts.body2)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 12)
 
             TextField("", text: $viewModel.confirmUsernameText)
                 .font(Constants.Fonts.body2)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 12)
                 .overlay {

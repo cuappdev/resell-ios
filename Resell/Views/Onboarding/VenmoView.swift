@@ -70,13 +70,13 @@ struct VenmoView: View {
             })
         }
         .padding(.horizontal, Constants.Spacing.horizontalPadding)
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .toolbar {
             ToolbarItem(placement: .principal) {
                 HStack {
                     Text("Link your")
                         .font(Constants.Fonts.h3)
-                        .foregroundStyle(Constants.Colors.black)
+                        .foregroundStyle(Constants.Colors.textPrimary)
 
                     Image("venmoLogo")
                 }

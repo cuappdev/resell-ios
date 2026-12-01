@@ -13,5 +13,14 @@ extension UIApplication {
     func endEditing() {
         sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
     }
+
+    /// Overrides the light/dark style of every window, including sheets and alerts, so
+    /// UIKit-backed chrome follows the choice too. `.unspecified` follows the device.
+    func applyInterfaceStyle(_ style: UIUserInterfaceStyle) {
+        connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .flatMap(\.windows)
+            .forEach { $0.overrideUserInterfaceStyle = style }
+    }
     
 }

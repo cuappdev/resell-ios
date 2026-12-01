@@ -24,7 +24,7 @@ struct ForYouView: View {
         VStack(alignment: .leading) {
             Text("For You")
                 .font(.custom("Rubik-Medium", size: 22))
-                .foregroundStyle(.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
                 .padding(.leading, 24)
             
             if !viewModel.savedItems.isEmpty || !recentPosts.isEmpty {
@@ -47,10 +47,10 @@ struct ForYouView: View {
 
                     VStack {
                         Text("You haven't saved any listings yet.")
-                            .foregroundStyle(Constants.Colors.black)
+                            .foregroundStyle(Constants.Colors.textPrimary)
                         
                         Text("Tap \(Image(systemName: "bookmark")) on a listing to save.")
-                            .foregroundStyle(Constants.Colors.black)
+                            .foregroundStyle(Constants.Colors.textPrimary)
                     }
                 }
                 .frame(height: 110)

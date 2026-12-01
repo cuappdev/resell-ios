@@ -47,7 +47,7 @@ struct TransactionConfirmationPopup: View {
                     
                     Text("Confirm Transaction")
                         .font(.custom("Rubik-Medium", size: 22))
-                        .foregroundColor(.black)
+                        .foregroundColor(Constants.Colors.textPrimary)
                 }
                 
                 Text("Did your meetup for **\(postTitle)** with **\(sellerName)** happen?")
@@ -105,7 +105,7 @@ struct TransactionConfirmationPopup: View {
                 }
             }
             .padding(24)
-            .background(Color.white)
+            .background(Constants.Colors.surface)
             .cornerRadius(16)
             .shadow(color: .black.opacity(0.15), radius: 20, x: 0, y: 10)
             .padding(.horizontal, 32)

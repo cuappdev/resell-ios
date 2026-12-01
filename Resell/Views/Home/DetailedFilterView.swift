@@ -50,7 +50,7 @@ struct DetailedFilterView: View {
                 .padding(.top, 12)
         }
         .scrollDisabled(isSearchPanelBlocking)
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .loadingView(isLoading: viewModel.isLoading)
         .emptyState(
             isEmpty: displayedItems.isEmpty && !isSearchPanelBlocking,
@@ -85,7 +85,7 @@ struct DetailedFilterView: View {
             ToolbarItem(placement: .principal) {
                 Text(filter.title)
                     .font(Constants.Fonts.h2)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
             }
 
             ToolbarItem(placement: .topBarTrailing) {

@@ -17,7 +17,7 @@ struct SavedView: View {
         ScrollView(.vertical){
             ProductsGalleryView(items: viewModel.savedItems)
         }
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .loadingView(isLoading: viewModel.isLoading)
         .emptyState(isEmpty: $viewModel.savedItems.isEmpty, title: "No saved posts", text: "Posts you have bookmarked will be displayed here.")
         .refreshable {
@@ -40,7 +40,7 @@ struct SavedView: View {
             ToolbarItem(placement: .principal) {
                 Text("Saved By You")
                     .font(Constants.Fonts.h2)
-                    .foregroundStyle(Constants.Colors.black)
+                    .foregroundStyle(Constants.Colors.textPrimary)
             }
         }
     }

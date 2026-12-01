@@ -34,7 +34,7 @@ struct SearchResultsView: View {
         VStack(spacing: 12) {
             Text("No results")
                 .font(Constants.Fonts.h2)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
 
             Text("Try a different search term")
                 .font(Constants.Fonts.body1)

@@ -28,7 +28,7 @@ struct ChatsView: View {
 
             Spacer()
         }
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .toolbar(.hidden, for: .navigationBar)
         .navigationBarBackButtonHidden(true)
         .emptyState(isEmpty: viewModel.checkEmptyState(), title: viewModel.emptyStateTitle(), text: viewModel.emptyStateMessage())
@@ -46,7 +46,7 @@ struct ChatsView: View {
         HStack {
             Text("Messages")
                 .font(Constants.Fonts.h1)
-                .foregroundStyle(Constants.Colors.black)
+                .foregroundStyle(Constants.Colors.textPrimary)
 
             Spacer()
         }
@@ -141,7 +141,7 @@ struct ChatsView: View {
                 HStack(spacing: 0) {
                     Text("\(chat.other.givenName)")
                         .font(Constants.Fonts.title4)
-                        .foregroundStyle(isArchived ? Constants.Colors.secondaryGray : Constants.Colors.black)
+                        .foregroundStyle(isArchived ? Constants.Colors.secondaryGray : Constants.Colors.textPrimary)
                         .lineLimit(1)
                         .truncationMode(.tail)
                     
@@ -163,7 +163,7 @@ struct ChatsView: View {
         }
         .padding(.horizontal, 15)
         .padding(.leading, 15)
-        .background(Constants.Colors.white)
+        .background(Constants.Colors.background)
         .overlay(alignment: .leading) {
             if !isArchived && !chat.messages.filter({ !$0.read && !$0.mine }).isEmpty {
                 Circle()
