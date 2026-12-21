@@ -23,7 +23,7 @@ struct PurpleButton: View {
 
     var body: some View {
         VStack {
-            Button(action: { if isActive { action() } }, label: {
+            Button(action: { if isActive && !isLoading { action() } }, label: {
                 buttonContent
                     .opacity(isActive ? 1.0 : 0.4)
             })
