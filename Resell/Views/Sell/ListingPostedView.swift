@@ -43,18 +43,29 @@ struct ListingPostedView: View {
     }
 
     private let cardWidth: CGFloat = 220
-    private let cardImageHeight: CGFloat = 200
     private let cardCornerRadius: CGFloat = 16
 
     // MARK: - UI
 
     var body: some View {
-        VStack(spacing: Constants.Spacing.spacing36) {
-            Spacer()
-            bagWithCheckmark
-            postedText
-            listingCard
-            Spacer()
+        VStack(spacing: 0) {
+            GeometryReader { space in
+                let compact = space.size.height < 600
+                let bagScale: CGFloat = compact ? 0.75 : 1
+
+                ScrollView {
+                    VStack(spacing: compact ? Constants.Spacing.spacing16 : Constants.Spacing.spacing36) {
+                        bagWithCheckmark
+                            .scaleEffect(bagScale)
+                            .frame(height: BagLayout.size.height * bagScale)
+                        postedText
+                        listingCard(imageHeight: compact ? 144 : 200)
+                    }
+                    .padding(.vertical, compact ? 32 : 48)
+                    .frame(maxWidth: .infinity, minHeight: space.size.height)
+                }
+                .scrollBounceBehavior(.basedOnSize)
+            }
             actionButtons
         }
         .padding(.horizontal, Constants.Spacing.horizontalPadding)
@@ -141,9 +152,11 @@ struct ListingPostedView: View {
         .popIn(isVisible: stage >= .text)
     }
 
-    private var listingCard: some View {
+    private func listingCard(imageHeight: CGFloat) -> some View {
         VStack(spacing: 0) {
             listingCardImage
+                .frame(width: cardWidth, height: imageHeight)
+                .clipped()
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(listing.title)
@@ -171,11 +184,8 @@ struct ListingPostedView: View {
             Image(uiImage: coverImage)
                 .resizable()
                 .scaledToFill()
-                .frame(width: cardWidth, height: cardImageHeight)
-                .clipped()
         } else {
             Constants.Colors.wash
-                .frame(width: cardWidth, height: cardImageHeight)
         }
     }
 
